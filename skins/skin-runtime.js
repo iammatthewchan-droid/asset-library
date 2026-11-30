@@ -18,10 +18,9 @@
   themes.mb01={...themes.b01,name:'Metallic Black / Dark Purple Glass',base:'#080808',left:'#181818',right:'#181818',controlFace:'#242424',a:'#242424',b:'#000000',circleBase:'#281a33',menuFillMatch:true,neutralMetal:true,bar:'#202020'};
   themes.metal01={...themes.p01,name:'Matte Black & Purple Metal',purpleMaterial:false,blackPurpleMaterial:true};
   themes.sky01={...themes.p01,name:'Moving Starry Sky / Purple Metallic Rim',purpleMaterial:false,motionMaterial:true,base:'#050409'};
-  // Owner16Nov: the shown photographic purple/starfield look replaces p01.
-  // sky01 receives the authentic earlier enamel artwork; both retain the same geometry.
   themes.p01={...themes.sky01,name:'Purple Glass / Starry Sky'};
-  themes.sky01={...themes.sky01,name:'Original Enamel / Starry Sky',originalFace:true,circleBase:null,menuFillMatch:false,a:'#641E3C',b:'#1E3264',controlFace:'#3c2850',accent:'#bee7f6'};
+  // The pre-switcher sky uses the native drawer faces, glass and silver rims.
+  themes.sky01={...themes.sky01,name:'Starlink',nativeArtwork:true};
   // A viewer's explicit dot choice takes precedence over the default shared link.
   const skinURL=new URL(location);let savedSkin;
   try{savedSkin=localStorage.getItem('ds-asset-library-skin-v1')}catch{}
@@ -42,11 +41,13 @@
     .ambient-smoke-layer{background:var(--skin-base) url('${theme.materialURL||('/skins/materials/'+theme.material+'.svg')}') center/cover no-repeat!important}
     .ambient-smoke-layer>canvas,.galaxy-fallback-plate,.galaxy-fallback-clouds{display:none!important}
     #Starfield-Background,#source-art>[id="_x30_1-Galaxy-background"]{visibility:hidden!important}
-    .galaxy-fallback-plate{background:linear-gradient(90deg,${theme.left}0e,${theme.right}0e)!important}
-    .galaxy-fallback-clouds{background:linear-gradient(90deg,${theme.left},${theme.right}99)!important}
-    #grid .badge-title-svg{fill:var(--skin-accent)!important}
-    .library-pdf-pages{background:var(--skin-bar)!important}
-    .library-pdf-pages button{background:var(--skin-bar)!important;border-color:var(--skin-rim)!important}
+    ${theme.nativeArtwork ? '' : `
+      .galaxy-fallback-plate{background:linear-gradient(90deg,${theme.left}0e,${theme.right}0e)!important}
+      .galaxy-fallback-clouds{background:linear-gradient(90deg,${theme.left},${theme.right}99)!important}
+      #grid .badge-title-svg{fill:var(--skin-accent)!important}
+      .library-pdf-pages{background:var(--skin-bar)!important}
+      .library-pdf-pages button{background:var(--skin-bar)!important;border-color:var(--skin-rim)!important}
+    `}
   `;
   if(theme.purpleMaterial)style.textContent+=`.ambient-smoke-layer{background-image:linear-gradient(110deg,#3c2850,#402952 62%,#54396b),url('${theme.materialURL}')!important;background-blend-mode:color,normal!important}`;
   // Owner15Nov: preserve the photographed metal light and texture, remove its colour cast.
@@ -65,32 +66,9 @@
   if(new URL(location).searchParams.has('qa-time'))style.textContent+='html[data-library-ready="true"] body{animation:none!important}';
   document.head.append(style);
 
-  let originalFaces=null;
-  if(theme.originalFace)fetch('/skins/original-faces16.json').then(r=>{if(!r.ok)throw Error('Original drawer material unavailable');return r.json()}).then(data=>{originalFaces=data;scan(document.body)}).catch(console.error);
-  function restoreOriginalFace(svg){
-    if(!originalFaces||!svg.matches('.badge-art')||svg.dataset.originalFace16||svg.dataset.glass64!=='true')return;
-    const clip=svg.querySelector('clipPath[id$="-face"]');if(!clip)return;
-    const prefix=clip.id.slice(0,-5),card=svg.closest('.badge-drawer');
-    const id=card?new URL(card.href,location.href).searchParams.get('drawer'):'brand-identity';
-    const source=originalFaces[id]||originalFaces['brand-identity'];
-    const groups=[...svg.querySelectorAll(':scope>g[clip-path]')].filter(g=>g.getAttribute('clip-path')==='url(#'+clip.id+')');
-    if(!groups.length)return;svg.dataset.originalFace16='true';
-    source.faces.forEach((raw,i)=>{const parsed=new DOMParser().parseFromString(raw.replaceAll(source.prefix,prefix),'image/svg+xml').documentElement;
-      const face=document.importNode(parsed,true);if(groups[i])groups[i].replaceWith(face);else groups[0].after(face);
-    });
-  }
-  function originalWing(svg){
-    if(!svg.dataset.titleWingExtended||svg.querySelector('[data-original-wing16]'))return;
-    const face=[...svg.querySelectorAll(':scope>g[data-native-upper-extension]')].find(g=>g.querySelector('rect[data-skin-wing]'));
-    const clip=svg.querySelector('clipPath[id$="-fill"]'),gradient=svg.querySelector('linearGradient[id$="-colour"]');if(!face||!clip||!gradient)return;
-    // One unsliced colour field prevents a gradient seam at the native extension join.
-    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.dataset.originalWing16='true';
-    for(const[k,v]of Object.entries({x:500,y:218,width:1000,height:193,fill:'url(#'+gradient.id+')','clip-path':'url(#'+clip.id+')'}))rect.setAttribute(k,String(v));face.after(rect);
-  }
   // Change only existing colour stops. Preserve native paths, metal rim and glare.
   function colour(svg){
     if(!(svg instanceof SVGElement))return;
-    if(theme.originalFace){restoreOriginalFace(svg);if(svg.matches('.badge-art'))originalWing(svg);}
     if(theme.circleBase){
       const base=rgb(theme.circleBase);
       const tables=base.map(channel=>Array.from({length:257},(_,index)=>{const y=index/256,b=channel/255;return(y<=.25?b*Math.pow(y/.25,1.15):b+(1-b)*.7*Math.pow((y-.25)/.75,1.35)).toFixed(9)}).join(' '));
@@ -127,7 +105,6 @@
     });
     svg.querySelectorAll('linearGradient[id$="-colour"],linearGradient[id$="-enamel"]').forEach(g=>{
       if(!g.closest('.badge-art')||g.dataset.menuMatch)return;
-      if(theme.originalFace&&g.id.endsWith('-colour')){g.setAttribute('gradientUnits','userSpaceOnUse');g.setAttribute('x1','474.5');g.setAttribute('x2','1397.6');g.setAttribute('y1','0');g.setAttribute('y2','0');}
       if(theme.titleStops&&g.id.endsWith('-colour')){
         if(!g.dataset.physicalTitle){g.replaceChildren(...theme.titleStops.map((color,i)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','stop');s.setAttribute('offset',String(i/(theme.titleStops.length-1)));s.setAttribute('stop-color',color);return s}));g.setAttribute('x1','0%');g.setAttribute('y1','0%');g.setAttribute('x2','0%');g.setAttribute('y2','100%');g.dataset.physicalTitle='true'}
         return;
@@ -186,8 +163,10 @@
     else if(node.closest?.('svg'))colour(node.closest('svg'));
     node.querySelectorAll?.('svg').forEach(colour);
   }
-  new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)scan(n)}).observe(document.documentElement,{childList:true,subtree:true});
-  document.addEventListener('DOMContentLoaded',()=>scan(document.body));
+  if(!theme.nativeArtwork){
+    new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)scan(n)}).observe(document.documentElement,{childList:true,subtree:true});
+    document.addEventListener('DOMContentLoaded',()=>scan(document.body));
+  }
   if(theme.motionMaterial){
     const startSky=()=>{
       const layer=document.querySelector('.ambient-smoke-layer');if(!layer)return false;
