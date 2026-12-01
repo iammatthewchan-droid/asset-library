@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "75f3019611b9efab7d37da280ed0add9e6cc224d73c1d23fbeaf094e872a0b59",
-  "sourceVersion": "7b7d2b0a5a8b28248b8ba961dd5ffc028eaf48632d1160deba82c9bd13760a23",
-  "catalogRevision": 190,
-  "publishedAt": "2026-12-01T11:42:32.867199+00:00",
+  "version": "f28856df4a879ee208a9f0bca3aabd7a7b57ae806428935b3104d00271d8421b",
+  "sourceVersion": "f062c76697cafe735348081ec592b2c8cd05453675cf2f2fb70bb30e635980b9",
+  "catalogRevision": 191,
+  "publishedAt": "2026-12-01T11:45:31.188391+00:00",
   "changedFiles": [
     "DeepStack Heart-Rate Overlay Guidelines.pdf"
   ]
