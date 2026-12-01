@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 189,
+  "revision": 190,
   "prefix": "DS",
   "nodes": [
     {
@@ -373,6 +373,14 @@
       "code": "PDF",
       "mode": "shop",
       "label": "PDF"
+    },
+    {
+      "id": "432f91093a235768a3aead76f96de3f8",
+      "parent": "77550a8bb23a4532afe94605ad1ba092",
+      "name": "PDF",
+      "label": "PDF",
+      "code": "PDF",
+      "mode": "shop"
     },
     {
       "id": "overlays-app",
@@ -1866,6 +1874,27 @@
       "filename": "DEEPSTACK-Poker-Tees-On-Model.pdf",
       "thumbnail_url": "/asset-library/thumbnails/690572b1e99e4b5b8fece72ad5586839.png",
       "download_url": "/asset-library/downloads/690572b1e99e4b5b8fece72ad5586839/DEEPSTACK-Poker-Tees-On-Model.pdf"
+    },
+    {
+      "id": "5efd76ad95d84f2a8df45cdbd2630219",
+      "folder": "432f91093a235768a3aead76f96de3f8",
+      "name": "Heart-Rate-Overlay-Guidelines",
+      "dimension": "",
+      "variant": "",
+      "width": 1440,
+      "height": 810,
+      "page_count": 8,
+      "alpha": false,
+      "alpha_range": null,
+      "extension": ".pdf",
+      "mime": "application/pdf",
+      "source_name": "DeepStack Heart-Rate Overlay Guidelines.pdf",
+      "sha256": "0974df4ba572b513db574812a3f6a6f12c8c370def4652b310a3056bc001d3ef",
+      "bytes": 21259214,
+      "created": "2026-12-01T11:42:21+00:00",
+      "filename": "DeepStack Heart-Rate Overlay Guidelines.pdf",
+      "thumbnail_url": "/asset-library/thumbnails/5efd76ad95d84f2a8df45cdbd2630219.png",
+      "download_url": "/asset-library/downloads/5efd76ad95d84f2a8df45cdbd2630219/DeepStack%20Heart-Rate%20Overlay%20Guidelines.pdf"
     }
   ]
 }

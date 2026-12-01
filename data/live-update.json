@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "version": "e30447ccf024f47161a371284a0c9336bce6c21ff358e0c0044dae06d3128c4b",
-  "sourceVersion": "c2af0e035c45268b0dd889d93a6b75f4c74d9018b025f43e52568e23f25fff82",
-  "catalogRevision": 189,
-  "publishedAt": "2026-11-28T09:22:51.963190+00:00",
+  "version": "75f3019611b9efab7d37da280ed0add9e6cc224d73c1d23fbeaf094e872a0b59",
+  "sourceVersion": "7b7d2b0a5a8b28248b8ba961dd5ffc028eaf48632d1160deba82c9bd13760a23",
+  "catalogRevision": 190,
+  "publishedAt": "2026-12-01T11:42:32.867199+00:00",
   "changedFiles": [
-    "DS-OL-Portrait-Final.ai"
+    "DeepStack Heart-Rate Overlay Guidelines.pdf"
   ]
 }
