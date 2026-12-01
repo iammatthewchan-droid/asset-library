@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 193,
+  "revision": 194,
   "prefix": "DS",
   "nodes": [
     {
@@ -1883,16 +1883,16 @@
       "variant": "",
       "width": 1440,
       "height": 810,
-      "page_count": 8,
+      "page_count": 6,
       "alpha": false,
       "alpha_range": null,
       "extension": ".pdf",
       "mime": "application/pdf",
       "source_name": "DeepStack Heart-Rate Overlay Guidelines.pdf",
-      "sha256": "4069a3a1ec22a0d8cdb437715da454cb3f5428178606225a4be3e5bdf4e8e921",
-      "bytes": 21260187,
+      "sha256": "d365f8eab4cffc0442aeacf51cac2706b1dbd053fd8748da9e0e70e46c070ae0",
+      "bytes": 12032496,
       "created": "2026-12-01T11:42:21+00:00",
-      "updated": "2026-12-01T11:53:17+00:00",
+      "updated": "2026-12-01T12:11:46+00:00",
       "filename": "DeepStack Heart-Rate Overlay Guidelines.pdf",
       "thumbnail_url": "/asset-library/thumbnails/5efd76ad95d84f2a8df45cdbd2630219.png",
       "download_url": "/asset-library/downloads/5efd76ad95d84f2a8df45cdbd2630219/DeepStack%20Heart-Rate%20Overlay%20Guidelines.pdf"
