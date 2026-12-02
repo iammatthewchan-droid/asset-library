@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "version": "e6a92ef4bae4e63a052ebfd3abe55a5937051d7b266f9a8bd5a79d54c9fab79a",
-  "sourceVersion": "a7e37d00380e2cb11747fadbd480c4fd9438dc93bd21138929f45dfa5f705621",
-  "catalogRevision": 195,
-  "publishedAt": "2026-12-02T09:19:21.134439+00:00",
+  "version": "1750e9da2017b05d95c820d6625f0745f0bf4837322279cbd547326dd9a41b1f",
+  "sourceVersion": "01f43ed32375897d8b439c2c49d2a1b4f1baf3d971ee65e11ac00b86741b071a",
+  "catalogRevision": 196,
+  "publishedAt": "2026-12-02T18:05:07.255431+00:00",
   "changedFiles": [
-    "DeepStack-Table-Alcantara-2665x1140-300ppi.png"
+    "DeepStack-Table-Preferred-Smoke-Warm-70.png"
   ]
 }

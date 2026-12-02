@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 195,
+  "revision": 196,
   "prefix": "DS",
   "nodes": [
     {
@@ -1911,21 +1911,21 @@
       "name": "DeepStack-Table-Alcantara-2665x1140",
       "dimension": "",
       "variant": "",
-      "width": 2665,
-      "height": 1140,
+      "width": 1918,
+      "height": 820,
       "alpha": false,
       "alpha_range": null,
       "extension": ".png",
       "mime": "image/png",
-      "source_name": "DeepStack-Table-Alcantara-2665x1140-300ppi.png",
-      "sha256": "e2adfda52b12737808325b1ca0b2d0fdfc2c1c66dc05da347821b34822bcb057",
-      "bytes": 1504045,
+      "source_name": "DeepStack-Table-Preferred-Smoke-Warm-70.png",
+      "sha256": "5287158711dcff37cb455de9f86b4d04cf6bc8ff65fbd0d659de44f4cbcf1ac1",
+      "bytes": 2064261,
       "created": "2026-12-02T09:19:11+00:00",
-      "updated": "2026-12-02T09:19:11+00:00",
+      "updated": "2026-12-02T18:05:00+00:00",
       "page_count": null,
-      "filename": "DeepStack-Table-Alcantara-2665x1140-300ppi.png",
+      "filename": "DeepStack-Table-Preferred-Smoke-Warm-70.png",
       "thumbnail_url": "/asset-library/thumbnails/a979645a0e0a4df1a2b581937a368c0f.png",
-      "download_url": "/asset-library/downloads/a979645a0e0a4df1a2b581937a368c0f/DeepStack-Table-Alcantara-2665x1140-300ppi.png"
+      "download_url": "/asset-library/downloads/a979645a0e0a4df1a2b581937a368c0f/DeepStack-Table-Preferred-Smoke-Warm-70.png"
     }
   ]
 }
