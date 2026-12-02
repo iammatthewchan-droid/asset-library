@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "version": "9821ac9f3e8dbf1a565cd0fb75f0b263ed1dc78a2f14d5707dd7437699913001",
-  "sourceVersion": "7dbf6af47bf0ffd300e1c95d5dc0053c7b9c9b054a5359e0c0859f0ca9d911cd",
-  "catalogRevision": 194,
-  "publishedAt": "2026-12-01T12:11:56.889002+00:00",
+  "version": "e6a92ef4bae4e63a052ebfd3abe55a5937051d7b266f9a8bd5a79d54c9fab79a",
+  "sourceVersion": "a7e37d00380e2cb11747fadbd480c4fd9438dc93bd21138929f45dfa5f705621",
+  "catalogRevision": 195,
+  "publishedAt": "2026-12-02T09:19:21.134439+00:00",
   "changedFiles": [
-    "DeepStack Heart-Rate Overlay Guidelines.pdf"
+    "DeepStack-Table-Alcantara-2665x1140-300ppi.png"
   ]
 }

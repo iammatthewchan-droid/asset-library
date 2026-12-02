@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 194,
+  "revision": 195,
   "prefix": "DS",
   "nodes": [
     {
@@ -381,6 +381,14 @@
       "label": "PDF",
       "code": "PDF",
       "mode": "shop"
+    },
+    {
+      "id": "f7a48fc518c34f6db418efb40c0eb220",
+      "parent": "bbd25ddc406d454b878d920b31942e34",
+      "name": "Images",
+      "code": "Images",
+      "mode": "shop",
+      "label": "Images"
     },
     {
       "id": "overlays-app",
@@ -1896,6 +1904,28 @@
       "filename": "DeepStack Heart-Rate Overlay Guidelines.pdf",
       "thumbnail_url": "/asset-library/thumbnails/5efd76ad95d84f2a8df45cdbd2630219.png",
       "download_url": "/asset-library/downloads/5efd76ad95d84f2a8df45cdbd2630219/DeepStack%20Heart-Rate%20Overlay%20Guidelines.pdf"
+    },
+    {
+      "id": "a979645a0e0a4df1a2b581937a368c0f",
+      "folder": "f7a48fc518c34f6db418efb40c0eb220",
+      "name": "DeepStack-Table-Alcantara-2665x1140",
+      "dimension": "",
+      "variant": "",
+      "width": 2665,
+      "height": 1140,
+      "alpha": false,
+      "alpha_range": null,
+      "extension": ".png",
+      "mime": "image/png",
+      "source_name": "DeepStack-Table-Alcantara-2665x1140-300ppi.png",
+      "sha256": "e2adfda52b12737808325b1ca0b2d0fdfc2c1c66dc05da347821b34822bcb057",
+      "bytes": 1504045,
+      "created": "2026-12-02T09:19:11+00:00",
+      "updated": "2026-12-02T09:19:11+00:00",
+      "page_count": null,
+      "filename": "DeepStack-Table-Alcantara-2665x1140-300ppi.png",
+      "thumbnail_url": "/asset-library/thumbnails/a979645a0e0a4df1a2b581937a368c0f.png",
+      "download_url": "/asset-library/downloads/a979645a0e0a4df1a2b581937a368c0f/DeepStack-Table-Alcantara-2665x1140-300ppi.png"
     }
   ]
 }

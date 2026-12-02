@@ -1,9 +1,9 @@
 {
-  "release": "content-194",
-  "created": "2026-12-01T12:11:56.891005+00:00",
-  "catalog_revision": 194,
-  "entry_count": 87,
-  "included_downloads": 86,
+  "release": "content-195",
+  "created": "2026-12-02T09:19:21.137196+00:00",
+  "catalog_revision": 195,
+  "entry_count": 88,
+  "included_downloads": 87,
   "external_font_references": 2,
   "assets": [
     {
@@ -1598,6 +1598,23 @@
       "local_file": "downloads/5efd76ad95d84f2a8df45cdbd2630219/DeepStack Heart-Rate Overlay Guidelines.pdf",
       "bytes": 12032496,
       "sha256": "d365f8eab4cffc0442aeacf51cac2706b1dbd053fd8748da9e0e70e46c070ae0",
+      "access": "public",
+      "editable_original": false,
+      "approval": "Owner requested library inclusion; no new design approval inferred"
+    },
+    {
+      "id": "a979645a0e0a4df1a2b581937a368c0f",
+      "title": "DeepStack-Table-Alcantara-2665x1140-300ppi.png",
+      "type": ".png",
+      "category": "Owner library",
+      "owner": "Matthew / DeepStack library",
+      "version": "195",
+      "updated": "2026-12-02T09:19:11+00:00",
+      "preview": "/asset-library/thumbnails/a979645a0e0a4df1a2b581937a368c0f.png",
+      "download": "/asset-library/downloads/a979645a0e0a4df1a2b581937a368c0f/DeepStack-Table-Alcantara-2665x1140-300ppi.png",
+      "local_file": "downloads/a979645a0e0a4df1a2b581937a368c0f/DeepStack-Table-Alcantara-2665x1140-300ppi.png",
+      "bytes": 1504045,
+      "sha256": "e2adfda52b12737808325b1ca0b2d0fdfc2c1c66dc05da347821b34822bcb057",
       "access": "public",
       "editable_original": false,
       "approval": "Owner requested library inclusion; no new design approval inferred"
