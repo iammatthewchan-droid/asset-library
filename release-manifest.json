@@ -1,9 +1,9 @@
 {
-  "release": "content-196",
-  "created": "2026-12-02T18:05:07.258007+00:00",
-  "catalog_revision": 196,
-  "entry_count": 88,
-  "included_downloads": 87,
+  "release": "content-198",
+  "created": "2026-12-07T01:16:14.319447+00:00",
+  "catalog_revision": 198,
+  "entry_count": 89,
+  "included_downloads": 88,
   "external_font_references": 2,
   "assets": [
     {
@@ -1615,6 +1615,23 @@
       "local_file": "downloads/a979645a0e0a4df1a2b581937a368c0f/DeepStack-Table-Preferred-Smoke-Warm-70.png",
       "bytes": 2064261,
       "sha256": "5287158711dcff37cb455de9f86b4d04cf6bc8ff65fbd0d659de44f4cbcf1ac1",
+      "access": "public",
+      "editable_original": false,
+      "approval": "Owner requested library inclusion; no new design approval inferred"
+    },
+    {
+      "id": "48a68eb9a41245a5bb88212ae8f44614",
+      "title": "DS-BI-Color-Nine-Colours-3840x2160.png",
+      "type": ".png",
+      "category": "Owner library",
+      "owner": "Matthew / DeepStack library",
+      "version": "198",
+      "updated": "2026-12-07T01:16:11+00:00",
+      "preview": "/asset-library/thumbnails/48a68eb9a41245a5bb88212ae8f44614.png",
+      "download": "/asset-library/downloads/48a68eb9a41245a5bb88212ae8f44614/DS-BI-Color-Nine-Colours-3840x2160.png",
+      "local_file": "downloads/48a68eb9a41245a5bb88212ae8f44614/DS-BI-Color-Nine-Colours-3840x2160.png",
+      "bytes": 342326,
+      "sha256": "989a81e39b4637ae312ce8d1eb57dfaa85b41d94ca74496b3e524fc07595ad7c",
       "access": "public",
       "editable_original": false,
       "approval": "Owner requested library inclusion; no new design approval inferred"
