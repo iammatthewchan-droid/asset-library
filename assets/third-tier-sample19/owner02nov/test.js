@@ -609,20 +609,42 @@ function makePlaque(link,id){
  }
  new ResizeObserver(()=>{if(dialog.open)paintDialogRim()}).observe(dialog);
  const paintCancel=makePlaque(cancel,'owner27-cancel'),paintYes=makePlaque(yes,'owner27-yes');let downloadItems=[];
- const officialLinks=H('div','official-download-links');dialog.insertBefore(officialLinks,error);
+ function paintDownloadQuestion(){
+  const item=downloadItems[0];
+  const single=downloadItems.length===1||!item.download_url;
+  question.textContent=single?'Download this file?':`Download these ${downloadItems.length} files?`;
+  detail.textContent=single?item.filename:'Saved as one ZIP.';
+ }
  function openDownload(items,button){
-  if(busy||!items.length)return;downloadItems=items;returnAction=button;
-  const external=items.some(a=>!a.download_url&&a.official_url);officialLinks.replaceChildren();officialLinks.hidden=!external;yes.hidden=external;
-  cancel.querySelector('span').textContent=external?'Close':'Cancel';
-  question.textContent=external?'Font downloads':items.length===1?'Download this file?':`Download these ${items.length} files?`;
-  detail.textContent=external?'Choose a font to download from its publisher.':items.length===1?items[0].filename:'Saved as one ZIP.';
-  const paints=[];
-  if(external)for(const a of items){const link=H('a','confirm-plaque official-download-link');link.href=a.official_url||a.download_url;link.target='_blank';link.rel='noopener noreferrer';link.append(H('span','',a.filename));officialLinks.append(link);paints.push([link,makePlaque(link,'official-'+a.id)]);}
+  if(busy||!items.length)return;
+  // Each publisher link needs its own user click. Hosted files share one ZIP.
+  downloadItems=[...items.filter(a=>!a.download_url),...items.filter(a=>a.download_url)];
+  returnAction=button;
+  paintDownloadQuestion();
   error.hidden=true;dialog.showModal();paintDialogRim();paintCancel();controlGlare(cancel);
-  if(!external){paintYes();controlGlare(yes)}for(const[link,paint]of paints){paint();controlGlare(link)}cancel.focus();
- };
+  paintYes();controlGlare(yes);cancel.focus();
+ }
  cancel.onclick=()=>dialog.close();dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});dialog.addEventListener('close',()=>{if(returnAction?.isConnected)returnAction.focus({preventScroll:true})});
- yes.onclick=async()=>{if(busy)return;busy=true;yes.disabled=cancel.disabled=true;error.hidden=true;let url='';try{let href=downloadItems[0].download_url,name=downloadItems[0].filename;if(downloadItems.length>1){yes.querySelector('span').textContent='Preparing…';const files=await Promise.all(downloadItems.map(async a=>{const r=await fetch(a.download_url);if(!r.ok)throw Error('Could not prepare '+a.filename+'. Try again.');return{name:a.filename,bytes:new Uint8Array(await r.arrayBuffer())}}));url=URL.createObjectURL(makeDownloadZip(files));href=url;name='DS-Assets-'+downloadItems.length+'-files.zip'}const a=H('a');a.href=href;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();announcement.textContent='Downloading '+downloadItems.length+(downloadItems.length===1?' file':' files');stage.dataset.downloadCount=String((Number(stage.dataset.downloadCount)||0)+downloadItems.length);dialog.close()}catch(e){error.textContent=e.message||'Download could not start. Try again.';error.hidden=false}finally{busy=false;yes.disabled=cancel.disabled=false;yes.querySelector('span').textContent='Yes';paintCount();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000)}};
+ yes.onclick=async()=>{
+  if(busy)return;
+  const item=downloadItems[0];
+  if(!item.download_url){
+   const link=H('a');
+   link.href=item.official_url;
+   link.target='_blank';
+   link.rel='noopener noreferrer';
+   link.hidden=true;
+   dialog.append(link);
+   link.click();
+   link.remove();
+   downloadItems.shift();
+   if(downloadItems.length){
+    paintDownloadQuestion();
+    cancel.focus();
+   }else dialog.close();
+   return;
+  }
+  busy=true;yes.disabled=cancel.disabled=true;error.hidden=true;let url='';try{let href=downloadItems[0].download_url,name=downloadItems[0].filename;if(downloadItems.length>1){yes.querySelector('span').textContent='Preparing…';const files=await Promise.all(downloadItems.map(async a=>{const r=await fetch(a.download_url);if(!r.ok)throw Error('Could not prepare '+a.filename+'. Try again.');return{name:a.filename,bytes:new Uint8Array(await r.arrayBuffer())}}));url=URL.createObjectURL(makeDownloadZip(files));href=url;name='DS-Assets-'+downloadItems.length+'-files.zip'}const a=H('a');a.href=href;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();announcement.textContent='Downloading '+downloadItems.length+(downloadItems.length===1?' file':' files');stage.dataset.downloadCount=String((Number(stage.dataset.downloadCount)||0)+downloadItems.length);dialog.close()}catch(e){error.textContent=e.message||'Download could not start. Try again.';error.hidden=false}finally{busy=false;yes.disabled=cancel.disabled=false;yes.querySelector('span').textContent='Yes';paintCount();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000)}};
  // Native trap light: identical needle, halo/core blur, two phases and 7.2s clockwise lap.
  let glareSerial=0;const glareMap=new WeakMap();
  function addGlare(parent,route,width,{tinted=false}={}){

@@ -65,8 +65,6 @@
 /* Owner04Nov: paired section controls, same native art, size and hover reflection. */
 .section-actions{display:flex;justify-content:flex-end;align-items:center;gap:calc(12 * var(--u));margin-top:calc(30 * var(--u))}
 .section-actions .section-download{margin:0;flex:none}
-.official-download-links{display:grid;gap:calc(12 * var(--dialog-u));margin-bottom:calc(24 * var(--dialog-u))}
-.official-download-link{display:grid;place-items:center;width:100%;box-sizing:border-box;text-decoration:none}
 
 /* Owner 05 Nov: contain shared action rows inside thumbnail grid. */
 #layout-stage .section-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(28 * var(--u));margin-top:calc(28 * var(--u));width:100%}
