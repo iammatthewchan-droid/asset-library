@@ -386,7 +386,11 @@ function makePlaque(link,id){
  activeGroup=group;activeSub=sub;scroll.replaceChildren(count);gallery?.resetActions();downloadActions.length=0;
  const name=drawer.menu[group]+(sub?' / '+sub:'');
  const parentFolder=builderFolders[group]||builderRoot;const folder=sub?builderCatalog.nodes.find(n=>n.parent===parentFolder?.id&&n.name===sub):parentFolder;const ids=folder?(folder.directOnly?new Set([folder.id]):folderDescendants(folder.id)):new Set();
- currentAssets=builderCatalog.assets.filter(a=>ids.has(a.folder));
+ currentAssets=builderCatalog.assets.filter(a=>ids.has(a.folder)).flatMap(asset=>{
+  const companion=brandAssets.find(a=>a.companion_to===asset.id&&a.official_url);
+  if(!companion)return [asset];
+  return [asset,{id:companion.id,filename:companion.filename,thumbnail_url:companion.thumbnail_url,app_url:companion.official_url}];
+ });
  count.textContent=gallery?`${currentAssets.length} ${currentAssets.length===1?'item':'items'}`:'Total Items : '+currentAssets.length;section(gallery?(sub||drawer.menu[group]):name,currentAssets);
  if(gallery&&!currentAssets.length)scroll.querySelector('.asset-section').append(H('p','empty-message','No assets in this folder yet.'));
  if(currentAssets.length)inspect(currentAssets[0]);else{movie.pause();movie.hidden=true;image.hidden=true;filename.hidden=true;previewAsset=null;}

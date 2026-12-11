@@ -2,9 +2,9 @@
   "release": "content-204",
   "created": "2026-12-11T18:01:53.582860+00:00",
   "catalog_revision": 204,
-  "entry_count": 181,
-  "included_downloads": 180,
-  "external_font_references": 2,
+  "entry_count": 182,
+  "included_downloads": 181,
+  "external_font_references": 3,
   "assets": [
     {
       "id": "e73bc2bb6ad449cab6e365066f2a3a0a",
@@ -1390,6 +1390,25 @@
       "approval": "Owner requested library inclusion; no separate design approval inferred",
       "editable_original": false,
       "source_note": "Official font download reference; font archive not bundled."
+    },
+    {
+      "id": "font-link-abnes",
+      "title": "ABNES",
+      "type": "font-reference",
+      "category": "Brand Identity/Font",
+      "owner": "Matthew / DeepStack library",
+      "version": "12dec-abnes-link",
+      "updated": null,
+      "preview": "/asset-library/assets/third-tier-sample19/owner02nov/fonts/ABNES-Font-Thumbnail-600.png",
+      "download": "https://dl.dafont.com/dl/?f=abnes",
+      "local_file": null,
+      "bytes": null,
+      "sha256": null,
+      "access": "public",
+      "rights": "177Studio personal-use trial via the author’s DaFont listing. Publisher terms apply.",
+      "approval": "Owner requested library inclusion",
+      "editable_original": false,
+      "source_note": "Author-supplied ABNES .otf and .ttf trial. Also linked beside DS-OL-Portrait-Final.ai. https://www.dafont.com/abnes.font"
     },
     {
       "id": "9126c3b89f2c4119832ba4161968e9d0",

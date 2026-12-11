@@ -93,6 +93,22 @@
     ]
   },
   {
+    "id": "font-link-abnes",
+    "variant": "Fonts",
+    "collection": "1-0",
+    "slot": 2,
+    "filename": "ABNES",
+    "thumbnail_url": "/asset-library/assets/third-tier-sample19/owner02nov/fonts/ABNES-Font-Thumbnail-600.png",
+    "official_url": "https://dl.dafont.com/dl/?f=abnes",
+    "companion_to": "9126c3b89f2c4119832ba4161968e9d0",
+    "link_only": true,
+    "download_ready": false,
+    "width": 600,
+    "height": 600,
+    "revision": "12dec-abnes-link",
+    "guidebook_weights": []
+  },
+  {
     "id": "brand-deepstack-run-the-table-logo-and-smoke-4k",
     "brand": "Deepstack",
     "variant": "3D",
