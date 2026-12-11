@@ -2,6 +2,8 @@
 html[data-library-boot="drawer"][data-seasonal-theme="christmas"] .ambient-smoke-layer {
   --ds-fog-contact: calc(50lvh + clamp(24px, 4lvh, 40px) + max(30lvh, 16.884vw));
   --ds-fog-bank: clamp(48px, 12lvh, 120px);
+  --ds-fog-start: min(calc(var(--ds-fog-contact) + clamp(35px, 10lvh, 74px) - .58 * clamp(160px, 30lvh, 370px)), 77lvh);
+  --ds-fog-end: 104lvh;
 }
 
 @media (orientation: portrait) and (max-width: 700px) {
@@ -13,23 +15,25 @@ html[data-library-boot="drawer"][data-seasonal-theme="christmas"] .ambient-smoke
 @media (orientation: portrait) and (max-width: 350px) {
   html[data-library-boot="drawer"][data-seasonal-theme="christmas"] .ambient-smoke-layer {
     --ds-fog-contact: 68.2lvh;
+    --ds-fog-end: 79lvh;
   }
 }
 
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) {
   html[data-library-boot="drawer"][data-seasonal-theme="christmas"] .ambient-smoke-layer {
     --ds-fog-contact: calc(clamp(54px, 7.9lvh, 88px) + 48lvh);
+    --ds-fog-end: calc(clamp(54px, 7.9lvh, 88px) + 61lvh);
   }
 }
 
 html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-smoke-layer > .hearth-signature-smoke {
-  bottom: calc(100% - var(--ds-fog-contact) - clamp(35px, 10lvh, 74px));
-  height: clamp(160px, 30lvh, 370px);
-  transform: scaleY(.58);
-  transform-origin: center bottom;
-  opacity: .96;
-  filter: blur(1.8px) saturate(.76);
-  mask-image: linear-gradient(to bottom, transparent 16%, rgb(0 0 0 / 20%) 34%, #000 58% 78%, transparent 99%);
+  top: var(--ds-fog-start);
+  bottom: calc(100% - var(--ds-fog-end));
+  height: auto;
+  opacity: .86;
+  filter: blur(1.45px) saturate(.76);
+  /* Spread the foreground layer toward the near edge of the rug. */
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 26%) 25%, #000 55% 76%, rgb(0 0 0 / 65%) 92%, transparent);
   background-image: linear-gradient(#0008, #0008), var(--ds-outdoor-smoke);
   background-position: center, left 57%;
 }
@@ -44,7 +48,7 @@ html[data-library-boot="drawer"][data-seasonal-theme="christmas"] .hearth-smoke-
 html[data-library-boot="drawer"][data-seasonal-theme="christmas"] .hearth-smoke-depth > :nth-child(1) {
   --top: calc(var(--ds-fog-contact) - .68 * var(--ds-fog-bank));
   --height: var(--ds-fog-bank);
-  --opacity: .36;
+  --opacity: .22;
   --still: .30;
   --crop: 58%;
 }
@@ -52,7 +56,7 @@ html[data-library-boot="drawer"][data-seasonal-theme="christmas"] .hearth-smoke-
 html[data-library-boot="drawer"][data-seasonal-theme="christmas"] .hearth-smoke-depth > :nth-child(2) {
   --top: calc(var(--ds-fog-contact) - .28 * var(--ds-fog-bank));
   --height: var(--ds-fog-bank);
-  --opacity: .44;
+  --opacity: .24;
   --still: .35;
   --crop: 62%;
 }

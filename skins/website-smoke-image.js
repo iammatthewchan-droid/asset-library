@@ -15,7 +15,7 @@
   function start(element) {
     if (!window.createDSSmokeReaction) return;
     const foreground = document.documentElement.dataset.libraryBoot === 'home';
-    const reaction = window.createDSSmokeReaction(element);
+    const reaction = window.createDSSmokeReaction(element, !foreground);
     const {columns,rows,maxOffset,pointerGain} = reaction;
     function makeRenderer(canvas) {
       const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: false });
@@ -74,6 +74,8 @@
               + .25 * plume(uv + spread, .5, travelRange);
             color = mix(groundLight, color, .51);
           }
+          // A passing pointer thins the same moving plume locally and exposes the floor.
+          color *= 1. - (1. - removeFloor) * .40 * smoothstep(.16, .86, length(velocity));
           gl_FragColor = vec4(color.rgb / max(color.a, .0001), color.a);
         }`);
       const program = gl.createProgram();

@@ -5,7 +5,6 @@
   const rows = 34;
   const viscosity = .0018;
   const maxOffset = .062;
-  const pointerGain = 2;
   const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
   function makeFlowField() {
@@ -133,7 +132,7 @@
 
   // The destination supplies its own smoke pixels. Only the original flow field
   // and pointer force rules are shared with the website.
-  window.createDSSmokeReaction = (element) => {
+  window.createDSSmokeReaction = (element, indoor = false) => {
     const field = makeFlowField();
     const data = new Uint8Array(columns * rows * 4);
     let width = 0, height = 0;
@@ -162,7 +161,9 @@
       return {
         x: (event.clientX - bounds.left) * width / bounds.width / height,
         // Project movement above the fog onto its leading wisps and keep the plume at floor level.
-        y: Math.max(.36, Math.min(.86, localY)),
+        y: indoor
+          ? Math.min(.90, Math.max(.48 + .12 * event.clientY / innerHeight, localY))
+          : Math.max(.36, Math.min(.86, localY)),
       };
     }
 
@@ -176,9 +177,9 @@
       if (!event.isPrimary || !enabled) return;
       const now = performance.now();
       const pressing = event.buttons > 0 || event.pointerType === 'touch';
-      const before = previousPoint;
-      if (before && now - before.time < 24) return;
+      if (previousPoint && now - previousPoint.time < 24) return;
       const point = coordinate(event);
+      const before = previousPoint;
       if (!point) return;
       if (!before || now - before.time > 180) {
         previousPoint = { ...point, time: now };
@@ -188,9 +189,10 @@
       if (Math.hypot(dx, dy) < .007) return;
       previousPoint = { ...point, time: now };
       const samples = Math.min(4, Math.ceil(Math.hypot(dx, dy) / .08));
+      const strength = indoor ? (pressing ? .050 : .038) : (pressing ? .031 : .018);
       for (let i = 1; i <= samples; i++) {
         const t = i / samples;
-        field.wake(before.x + dx * t, before.y + dy * t, dx, dy, (pressing ? .031 : .018) / Math.sqrt(samples));
+        field.wake(before.x + dx * t, before.y + dy * t, dx, dy, strength / Math.sqrt(samples));
       }
       wakeUp();
     }
@@ -211,7 +213,7 @@
     window.addEventListener('blur', forgetPointer);
 
     return {
-      columns, rows, maxOffset, pointerGain,
+      columns, rows, maxOffset, pointerGain: indoor ? 3.6 : 2,
       setEnabled(next) {
         if (next === enabled) return;
         enabled = next;

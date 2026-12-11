@@ -41,8 +41,8 @@ function measureSnowfall({ compact = false, allowMotion = true } = {}) {
   return { count: first.length, nearFall: drawnY[0] - first[0], farFall: drawnY[1] - first[1] };
 }
 
-test('Christmas snowfall keeps the approved fivefold density and half-speed fall', () => {
-  for (const [compact, count] of [[false, 1300], [true, 900]]) {
+test('Christmas snowfall keeps the approved cover density and half-speed fall', () => {
+  for (const [compact, count] of [[false, 6500], [true, 4500]]) {
     const snowfall = measureSnowfall({ compact });
     assert.equal(snowfall.count, count);
     assert.ok(Math.abs(snowfall.nearFall - .76) < 1e-6);

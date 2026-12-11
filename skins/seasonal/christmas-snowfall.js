@@ -9,11 +9,11 @@
   if (!ctx) return;
 
   snow.replaceChildren(canvas);
-  // Matthew's approved Christmas snowfall: 5× the original count and ½ fall speed.
+  // Five times the previous cover density, with the same half-speed descent.
   const density = 5;
   const fallSpeed = .5;
-  const desktopFlakes = 260 * density;
-  const compactFlakes = 180 * density;
+  const desktopFlakes = 1300 * density;
+  const compactFlakes = 900 * density;
   let frame, width, height, previous;
   const flakes = Array.from({ length: desktopFlakes }, (_, i) => {
     const fine = i % 5 !== 0;
