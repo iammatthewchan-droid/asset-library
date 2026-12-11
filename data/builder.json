@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 202,
+  "revision": 203,
   "prefix": "DS",
   "nodes": [
     {
@@ -868,9 +868,10 @@
       "extension": ".png",
       "mime": "image/png",
       "source_name": "DS-OL-Card.png",
-      "sha256": "75f6e473eef4b094118e8e06aab2991f571e2bee7412bc3a00dddfa01333d351",
-      "bytes": 316065,
+      "sha256": "24963bed87ee816cc7f5d6dedf08a70c4dac961bde8a660afb7298c42e1917da",
+      "bytes": 315482,
       "created": "2026-11-04T21:23:42+00:00",
+      "updated": "2026-12-11T09:34:04+00:00",
       "filename": "DS-OL-Card.png",
       "thumbnail_url": "/asset-library/thumbnails/7bc9cf84f220464280761a70b8d4929d.png",
       "download_url": "/asset-library/downloads/7bc9cf84f220464280761a70b8d4929d/DS-OL-Card.png"

@@ -1,28 +1,10 @@
 {
   "schema": 1,
-  "version": "82310b0b05312a9aec2091789fce65bc46b2f3e77e1e48f4bc37dade7c19d88c",
-  "sourceVersion": "399f508640f403219376472e53735eec5bcd8deea4a3d104eff1d66662229dbc",
-  "catalogRevision": 202,
-  "publishedAt": "2026-12-11T08:47:43.768408+00:00",
+  "version": "927c8405e3e59f0c7c0fb62f28573aa790e2be17a2bac558aae6e42c2cf89d45",
+  "sourceVersion": "e3140a81fd426cb6803a84fba8263cac509c4be47974096d589b06c3205cd3a1",
+  "catalogRevision": 203,
+  "publishedAt": "2026-12-11T09:34:09.866687+00:00",
   "changedFiles": [
-    "assets/third-tier-sample19/owner02nov/brands/brand-assets.json",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepgfx/DeepGFX-Signature-Purple-Gradient-thumb.png",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepgfx/DeepGFX-Signature-Purple-Gradient.png",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepgfx/DeepGFX-Signature-Silver-Gradient-thumb.png",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepgfx/DeepGFX-Signature-Silver-Gradient.png",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepgfx/ai/DeepGFX-Signature-Purple-Gradient.ai",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepgfx/ai/DeepGFX-Signature-Silver-Gradient.ai",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepvision/DeepVision-Signature-Blue-Gradient-thumb.png",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepvision/DeepVision-Signature-Blue-Gradient.png",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepvision/DeepVision-Signature-Silver-Gradient-thumb.png",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepvision/DeepVision-Signature-Silver-Gradient.png",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepvision/ai/DeepVision-Signature-Blue-Gradient.ai",
-    "assets/third-tier-sample19/owner02nov/brands/signatures/deepvision/ai/DeepVision-Signature-Silver-Gradient.ai",
-    "data/builder.json",
-    "release-manifest.json"
-  ],
-  "removedFiles": [
-    "DS-OL-BPM.png",
-    "DS-OL-BPM2.png"
+    "DS-OL-Card.png"
   ]
 }
