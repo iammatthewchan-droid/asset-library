@@ -150,3 +150,13 @@
  .preview-filename{grid-column:1;grid-row:4}
  .asset-scroll{grid-column:2;grid-row:2/6}
 }
+
+.asset-tile > .tile-file-format {
+  position: absolute;
+  left: 8%;
+  bottom: 7%;
+  z-index: 1;
+  color: #ded9e5;
+  font: 500 clamp(12px, 1vw, 16px)/1.2 Inter, Arial, sans-serif;
+  pointer-events: none;
+}

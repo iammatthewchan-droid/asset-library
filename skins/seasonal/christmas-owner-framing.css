@@ -8,35 +8,26 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
 
 @media (orientation: landscape) {
   html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
-    /* The owner crop spans 862 source pixels vertically. Reveal the full 941 px scene for the additional pullback. */
-    width: calc(96.5lvh * 1672 / 941);
-    top: 3.5lvh;
+    /* Keep the mountain and snowfield continuous to both viewport edges. */
+    --scene-height: max(96.5lvh, calc(100vw * 941 / 1672));
+    width: calc(var(--scene-height) * 1672 / 941);
+    top: max(-6lvh, calc(100lvh - var(--scene-height)));
     right: 0;
     transform: none;
-    /* Feather the exposed left edge even when the landscape is narrower than 16:9. */
-    mask-image: linear-gradient(to bottom, transparent, #000 11%),
-      linear-gradient(to right, transparent, #000 10%);
-    mask-composite: intersect;
+    mask-image: linear-gradient(to bottom, transparent, #000 11%);
   }
 }
 
 @media (min-aspect-ratio: 16/9) and (orientation: landscape) {
-  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
-    right: 2vw;
-    mask-image: linear-gradient(to bottom, transparent, #000 11%),
-      linear-gradient(to right, transparent, #000 17% 92%, transparent);
-    mask-composite: intersect;
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .overview-utilities .inventory {
+    /* The cards fit to height, while the full-bleed topper travels with the viewport width. */
+    translate: calc(6px + (100vw - 176lvh) * .48) 0;
   }
 }
 
 @media (max-height: 550px) and (pointer: coarse) and (orientation: landscape) {
   html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
-    width: calc(88lvh * 1672 / 941);
-    top: 8.5lvh;
-    right: 0;
-    mask-image: linear-gradient(to bottom, transparent, #000 11% 97%, transparent),
-      linear-gradient(to right, transparent, #000 23%);
-    mask-composite: intersect;
+    --scene-height: max(88lvh, calc(100vw * 941 / 1672));
   }
 }
 
