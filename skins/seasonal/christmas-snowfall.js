@@ -9,8 +9,13 @@
   if (!ctx) return;
 
   snow.replaceChildren(canvas);
+  // Matthew's approved Christmas snowfall: 5× the original count and ½ fall speed.
+  const density = 5;
+  const fallSpeed = .5;
+  const desktopFlakes = 260 * density;
+  const compactFlakes = 180 * density;
   let frame, width, height, previous;
-  const flakes = Array.from({ length: 1300 }, (_, i) => {
+  const flakes = Array.from({ length: desktopFlakes }, (_, i) => {
     const fine = i % 5 !== 0;
     const near = i % 50 === 0;
     return {
@@ -40,8 +45,8 @@
     const elapsed = time - previous;
     if (elapsed < 29) return;
     previous = time;
-    const dt = Math.min(elapsed / 1000, .06) * .5;
-    const count = compact.matches ? 900 : flakes.length;
+    const dt = Math.min(elapsed / 1000, .06) * fallSpeed;
+    const count = compact.matches ? compactFlakes : desktopFlakes;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#eef1fa';
     for (let i = 0; i < count; i++) {

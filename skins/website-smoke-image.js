@@ -16,7 +16,7 @@
     if (!window.createDSSmokeReaction) return;
     const foreground = document.documentElement.dataset.libraryBoot === 'home';
     const reaction = window.createDSSmokeReaction(element);
-    const {columns,rows,maxOffset} = reaction;
+    const {columns,rows,maxOffset,pointerGain} = reaction;
     function makeRenderer(canvas) {
       const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: false });
       if (!gl) return null;
@@ -72,7 +72,7 @@
             vec4 groundLight = .50 * plume(uv, .5, travelRange)
               + .25 * plume(uv - spread, .5, travelRange)
               + .25 * plume(uv + spread, .5, travelRange);
-            color = mix(groundLight, color, .42);
+            color = mix(groundLight, color, .51);
           }
           gl_FragColor = vec4(color.rgb / max(color.a, .0001), color.a);
         }`);
@@ -125,7 +125,8 @@
           const w = image.naturalWidth * scale / width;
           const h = image.naturalHeight * scale / height;
           gl.uniform4f(fit, 0, (1 - h) / 2 - (foreground ? .06 * h : 0), w, h);
-          gl.uniform2f(displacement, maxOffset * height / width, maxOffset);
+          const pointerDisplacement = pointerGain * maxOffset;
+          gl.uniform2f(displacement, pointerDisplacement * height / width, pointerDisplacement);
         },
         upload(image) {
           gl.activeTexture(gl.TEXTURE0);

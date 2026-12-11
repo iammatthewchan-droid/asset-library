@@ -122,7 +122,7 @@
   const family=scroll.querySelector('.family-title'),sourceCount=scroll.querySelector('.asset-count'),cards=[...scroll.querySelectorAll('.gallery-card')];
   let label=family?.textContent.trim()||family?.getAttribute('aria-label')||'';
   const grouped=scroll.hasAttribute('data-grouped');
-  if(grouped){const selected=stage.querySelector('.menu-hit[data-menu-tier="0"][aria-pressed="true"]');label=selected?.getAttribute('aria-label')||selected?.textContent.trim()||'';}
+  if(grouped){const selected=stage.querySelector('.menu-hit[data-menu-tier="0"][aria-pressed="true"]');label=scroll.dataset.logoBrand||selected?.getAttribute('aria-label')||selected?.textContent.trim()||'';}
   if(label===(heading.firstChild?.textContent||'').trim())label='';
   let suffix=heading.querySelector('.drawer-folder-label18');if(!suffix){suffix=document.createElement('span');suffix.className='drawer-folder-label18';heading.append(suffix)}
   if(suffix.textContent!==label)suffix.textContent=label;suffix.hidden=!label;

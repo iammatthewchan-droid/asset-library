@@ -1,15 +1,20 @@
 {
   "schema": 1,
-  "version": "c8857f84855211433e7da9b41f13d59e863d8a99dfbeb625d4f6c2fe9dedb93e",
+  "version": "ffefe52035a179706c04980b7589beba7c5da27331dd873fbb0dc3c59aad35d1",
   "sourceVersion": "e3140a81fd426cb6803a84fba8263cac509c4be47974096d589b06c3205cd3a1",
   "catalogRevision": 203,
-  "publishedAt": "2026-12-11T11:06:10.334693+00:00",
+  "publishedAt": "2026-12-11T11:33:09.307818+00:00",
   "changedFiles": [
-    "library-reveal07.js",
-    "library-live-updates05.js",
-    "next19.html",
-    "asset-library-live19.html",
     "assets/third-tier-sample19/owner02nov/test.js",
-    "assets/third-tier-sample19/owner27/entry.js"
+    "assets/third-tier-sample19/owner27/entry.js",
+    "asset-library-live19.html",
+    "compact.js",
+    "next19.html",
+    "skins/seasonal/christmas-snowfall.js",
+    "skins/website-smoke-reaction.js",
+    "skins/website-smoke-image.js",
+    "skins/seasonal/christmas-indoor-floor-fog.css",
+    "checks/christmas-snowfall.test.cjs",
+    "vercel.json"
   ]
 }

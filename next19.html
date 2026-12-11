@@ -75,7 +75,7 @@
     if (orientation.matches!==lastLandscape) rotated();
   },{passive:true});
 })();
-</script><script defer src="/skins/website-smoke-reaction.js?v=a7f847937236"></script><script defer src="/skins/website-smoke-image.js?v=11dec-steady-ground-light"></script><style id="hearth-atmosphere">
+</script><script defer src="/skins/website-smoke-reaction.js?v=11dec-pointer-response"></script><script defer src="/skins/website-smoke-image.js?v=11dec-pointer-response"></script><style id="hearth-atmosphere">
 html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
   background-image: url("/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp");
 }
@@ -125,11 +125,12 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-snow {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .layout > .hearth-snow {
     display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 4;
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100lvh;
+    z-index: -1;
     overflow: hidden;
     pointer-events: none;
   }
@@ -185,8 +186,7 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
 }
 </style><script defer src="/asset-library/skins/seasonal/christmas-scattered-snow.js?v=2"></script><style id="coherent-christmas-scene">
 html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
-  background: linear-gradient(90deg,rgba(5,4,9,.05),rgba(5,4,9,.08)),
-    url("/asset-library/skins/seasonal/christmas-snowy-yard-village-11dec.png") center / 100% 100% no-repeat;
+  background: url("/asset-library/skins/seasonal/christmas-snowy-yard-village-11dec.png") center / 100% 100% no-repeat;
 }
 html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-logo-topper {
   /* The art mask's visible baseline is at 85% of its box. */
@@ -224,7 +224,7 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
       url("/asset-library/skins/seasonal/christmas-snowy-yard-village-11dec.png");
   }
 }
-</style><link rel="stylesheet" href="/skins/seasonal/christmas-owner-framing.css?v=11dec-continuous-scene"><script src="/skins/seasonal/christmas-snowfall.js?v=3" defer></script><link rel="stylesheet" href="/skins/seasonal/christmas-dark-background.css?v=1"><link rel="stylesheet" href="/skins/seasonal/christmas-ground-smoke.css?v=1"><link rel="stylesheet" href="/skins/seasonal/christmas-smoke-depth.css?v=3"><script defer src="/skins/seasonal/christmas-smoke-depth.js?v=2"></script><style id="outdoor-smoke-lighting">
+</style><link rel="stylesheet" href="/skins/seasonal/christmas-owner-framing.css?v=11dec-continuous-scene"><script src="/skins/seasonal/christmas-snowfall.js?v=11dec-visible-snow" defer></script><link rel="stylesheet" href="/skins/seasonal/christmas-dark-background.css?v=1"><link rel="stylesheet" href="/skins/seasonal/christmas-ground-smoke.css?v=1"><link rel="stylesheet" href="/skins/seasonal/christmas-smoke-depth.css?v=3"><script defer src="/skins/seasonal/christmas-smoke-depth.js?v=2"></script><style id="outdoor-smoke-lighting">
 html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"] .ambient-smoke-layer::after {
   background: radial-gradient(ellipse at 14% 52%, #150f23, transparent 62%), #050409;
 }
@@ -239,11 +239,9 @@ html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="
   .ambient-smoke-layer > .hearth-signature-smoke {
   bottom: 0;
   height: 33%;
-  opacity: .86;
+  opacity: .96;
   mix-blend-mode: screen;
-  mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 18%) 3%, rgb(0 0 0 / 65%) 7%, #000 13% 94%, transparent),
-    linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 52%) 16%, #000 33% 70%, rgb(0 0 0 / 54%) 88%, transparent);
-  mask-composite: intersect;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 52%) 16%, #000 33% 70%, rgb(0 0 0 / 54%) 88%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -307,7 +305,7 @@ html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="
 <line style="fill:none;stroke:url(#SVGID_1_);stroke-width:5.25;" x1="3.25" y1="184.05475" x2="3.25" y2="2"/>
 </svg>
 </span><span class="word-title">ASSET LIBRARY</span></span></a><span class="edition">INTERNAL USE ONLY</span></header>
-<div class="layout"><div class="ambient-smoke" aria-hidden="true"><div class="ambient-smoke-layer"><div class="hearth-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><aside><p class="nav-label">LIBRARY INDEX</p><nav aria-label="Library drawers" id="nav"></nav><div class="side-note"><div class="motion-space" aria-hidden="true"></div><p class="copyright">© 2026 Deepstack (HK) Ltd.<br>All rights reserved.</p></div></aside>
+<div class="layout"><div class="ambient-smoke" aria-hidden="true"><div class="ambient-smoke-layer"></div></div><div class="hearth-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><aside><p class="nav-label">LIBRARY INDEX</p><nav aria-label="Library drawers" id="nav"></nav><div class="side-note"><div class="motion-space" aria-hidden="true"></div><p class="copyright">© 2026 Deepstack (HK) Ltd.<br>All rights reserved.</p></div></aside>
 <main id="main"><section class="intro"><div><p class="eyebrow" id="eyebrow" hidden></p><h1 id="title">Brand Assets by Categories</h1><p class="intro-copy" id="intro" hidden></p></div><div class="inventory"><p>Files: <span id="asset-total">0</span></p></div></section>
 <div id="overview"><div class="section-bar"><span aria-hidden="true">&nbsp;</span></div><div class="grid" id="grid"></div></div>
 <section id="detail" hidden aria-labelledby="detail-heading"><a class="back" id="back" href="?drawer=all">All drawers</a><p class="access-note" id="access-note" hidden><strong>Restricted category</strong><span>Owner clearance required for viewing and downloads.</span></p><div class="detail-grid"><div><h2 id="detail-heading">What belongs here</h2><ul id="includes"></ul><p id="guidance" class="guidance"></p></div><div class="empty"><p class="empty-count">0</p><h2>No assets added yet</h2><p>This drawer is ready for its first collection.</p><p class="muted">Uploads will be enabled in the next step.</p></div></div><div class="file-roles"><span>Private master</span><span>Transparent PNG</span><span>View only</span></div></section>

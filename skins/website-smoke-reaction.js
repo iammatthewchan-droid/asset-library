@@ -5,6 +5,7 @@
   const rows = 34;
   const viscosity = .0018;
   const maxOffset = .062;
+  const pointerGain = 2;
   const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
   function makeFlowField() {
@@ -150,8 +151,8 @@
 
     function coordinate(event) {
       const bounds = element.getBoundingClientRect();
-      if (!bounds.width || !bounds.height || event.clientX < bounds.left || event.clientX > bounds.right ||
-          event.clientY < bounds.top || event.clientY > bounds.bottom) return null;
+      if (!bounds.width || !bounds.height || event.clientX < bounds.left || event.clientX > bounds.right) return null;
+      const localY = (event.clientY - bounds.top) / bounds.height;
       if (element.clientWidth !== width || element.clientHeight !== height) {
         width = element.clientWidth;
         height = element.clientHeight;
@@ -160,7 +161,8 @@
       }
       return {
         x: (event.clientX - bounds.left) * width / bounds.width / height,
-        y: (event.clientY - bounds.top) / bounds.height,
+        // Project movement above the fog onto its leading wisps and keep the plume at floor level.
+        y: Math.max(.36, Math.min(.86, localY)),
       };
     }
 
@@ -188,7 +190,7 @@
       const samples = Math.min(4, Math.ceil(Math.hypot(dx, dy) / .08));
       for (let i = 1; i <= samples; i++) {
         const t = i / samples;
-        field.wake(before.x + dx * t, before.y + dy * t, dx, dy, (pressing ? .031 : .012) / Math.sqrt(samples));
+        field.wake(before.x + dx * t, before.y + dy * t, dx, dy, (pressing ? .031 : .018) / Math.sqrt(samples));
       }
       wakeUp();
     }
@@ -209,7 +211,7 @@
     window.addEventListener('blur', forgetPointer);
 
     return {
-      columns, rows, maxOffset,
+      columns, rows, maxOffset, pointerGain,
       setEnabled(next) {
         if (next === enabled) return;
         enabled = next;

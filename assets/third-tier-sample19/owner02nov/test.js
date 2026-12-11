@@ -445,19 +445,21 @@ function makePlaque(link,id){
    const targetBrand=rec.level===1?rec.label:(menuState.brand||currentBrand);
    if(activeGroup!==0||activeSub!==0||currentBrand!==targetBrand||(filteredFormat&&rec.level===1))chooseBrand(targetBrand);
    if(rec.level!==2)return;
-   const byExtension = fileFormats.includes(rec);
-   const list = currentAssets.filter(asset => byExtension
-     ? asset.filename.toLowerCase().endsWith(rec.label)
-     : family(asset)===rec.label);
+   if(fileFormats.includes(rec)){
+     const section = scroll.querySelector(`[data-family="${rec.label}"]`);
+     section?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+     return;
+   }
+   const list=currentAssets.filter(asset=>family(asset)===rec.label);
    stage.dataset.visibleCount=String(list.length);
-   if(gallery||rec===aiRecord||byExtension){
+   if(gallery||rec===aiRecord){
      scroll.replaceChildren();
      gallery?.resetActions();
      scroll.removeAttribute('data-grouped');
      scroll.dataset.formatFilter=rec.label;
      downloadActions.length=0;
      section(rec.label,list);
-     if((rec===aiRecord||byExtension)&&list.length)inspect(list[0]);
+     if(rec===aiRecord&&list.length)inspect(list[0]);
      if(!list.length)scroll.querySelector('.asset-section').append(H('p','empty-message',`No ${rec.label} assets yet.`));
      paintCount();
      return;
@@ -544,19 +546,56 @@ function makePlaque(link,id){
   actions.append(all.button,uncheck.button,download.button);if(!gallery?.mountActions(actions))s.append(actions);
   downloadActions.push({button:download.button,label:download.label,list:downloadable,selectionList,name:actionName,selectAll:all.button,deselectAll:uncheck.button});scroll.append(s);
  }
- function showCollection(group,sub){lightTile(null);activeGroup=group;activeSub=sub;setMenu();currentAssets=assets.filter(a=>{if(group===0&&a.brand)return a.brand===currentBrand;if(group===0&&currentBrand!=='Deepstack')return false;if(group===0&&sub===0)return a.collection.startsWith('0-')&&a.id!=='8a0d0e6e52494babb74fda38511618c4';return a.collection===group+'-'+sub});currentAssets.sort((a,b)=>(a.slot-b.slot)||a.filename.localeCompare(b.filename));scroll.replaceChildren();gallery?.resetActions();
- if(gallery){scroll.removeAttribute('data-grouped');scroll.removeAttribute('data-format-filter')}
- else{count.textContent='Total Items : '+currentAssets.length;count.setAttribute('aria-label',count.textContent);scroll.append(count)}
- downloadActions.length=0;scroll.scrollTop=0;if(!currentAssets.length){const message=H('p','empty-message','No '+(group===0?currentBrand:groups[group][0])+' assets yet.');scroll.append(message);movie.pause();movie.hidden=true;image.hidden=true;filename.hidden=true;previewAsset=null;preview.setAttribute('aria-label','Enlarged asset preview');syncPreviewSelection()}else{const displayAssets=currentAssets.filter(asset=>family(asset)!=='AI');const names=[...new Set(displayAssets.map(family))];const ordered=['2D','3D',...names.filter(n=>n!=='2D'&&n!=='3D')];
- const sections=ordered.map(name=>({name,list:displayAssets.filter(asset=>family(asset)===name)})).filter(({list})=>list.length);
- if(gallery&&names.includes('2D')&&names.includes('3D')){
-   scroll.dataset.grouped='';
-   sections.forEach(({name,list},index)=>section(name,list,{actionName:currentBrand,actionList:index===0?displayAssets:[]}));
- }else if(gallery){
-   section(group===0?currentBrand:rootRecords[group].label,sections.flatMap(({list})=>list));
- }else{
-   sections.forEach(({name,list})=>section(name,list));
- }const first=currentAssets.find(a=>a.filename==='DS-AL-2D-Signature-Ver-White-Square-600.png')||currentAssets[0];inspect(first)}paintCount();announcement.textContent=currentAssets.length+' assets loaded';stage.dataset.visibleCount=String(currentAssets.filter(asset=>family(asset)!=='AI').length)}
+ function showCollection(group,sub){
+   lightTile(null);activeGroup=group;activeSub=sub;setMenu();
+   currentAssets=assets.filter(asset=>{
+     if(group===0&&asset.brand)return asset.brand===currentBrand;
+     if(group===0&&currentBrand!=='Deepstack')return false;
+     if(group===0&&sub===0)return asset.collection.startsWith('0-')&&asset.id!=='8a0d0e6e52494babb74fda38511618c4';
+     return asset.collection===group+'-'+sub;
+   });
+   currentAssets.sort((a,b)=>(a.slot-b.slot)||a.filename.localeCompare(b.filename));
+   scroll.replaceChildren();gallery?.resetActions();
+   scroll.removeAttribute('data-grouped');
+   scroll.removeAttribute('data-format-filter');
+   scroll.removeAttribute('data-logo-brand');
+   const groupedLogo = group===0&&usesFileFormats(currentBrand);
+   if(groupedLogo)scroll.dataset.logoBrand=currentBrand;
+   if(!gallery){
+     count.textContent='Total Items : '+currentAssets.length;
+     count.setAttribute('aria-label',count.textContent);
+     scroll.append(count);
+   }
+   downloadActions.length=0;
+   scroll.scrollTop=0;
+   const displayAssets = groupedLogo ? currentAssets : currentAssets.filter(asset=>family(asset)!=='AI');
+   if(!currentAssets.length){
+     scroll.append(H('p','empty-message','No '+(group===0?currentBrand:groups[group][0])+' assets yet.'));
+     movie.pause();movie.hidden=true;image.hidden=true;filename.hidden=true;previewAsset=null;
+     preview.setAttribute('aria-label','Enlarged asset preview');syncPreviewSelection();
+   }else{
+     const sectionName = groupedLogo ? asset=>asset.filename.match(/\.[^.]+$/)?.[0].toLowerCase()||family(asset) : family;
+     const names = displayAssets.map(sectionName);
+     const order = groupedLogo ? fileFormats.map(format=>format.label) : ['2D','3D'];
+     const sections = [...new Set([...order,...names])]
+       .map(name=>({name,list:displayAssets.filter(asset=>sectionName(asset)===name)}))
+       .filter(({list})=>list.length);
+     if(gallery&&(groupedLogo||(names.includes('2D')&&names.includes('3D')))){
+       scroll.dataset.grouped='';
+       sections.forEach(({name,list},index)=>section(name,list,{actionName:currentBrand,actionList:index===0?displayAssets:[]}));
+     }else if(gallery){
+       section(group===0?currentBrand:rootRecords[group].label,sections.flatMap(({list})=>list));
+     }else{
+       sections.forEach(({name,list})=>section(name,list));
+     }
+     const first = groupedLogo ? sections[0].list[0]
+       : currentAssets.find(asset=>asset.filename==='DS-AL-2D-Signature-Ver-White-Square-600.png')||currentAssets[0];
+     inspect(first);
+   }
+   paintCount();
+   announcement.textContent=currentAssets.length+' assets loaded';
+   stage.dataset.visibleCount=String(displayAssets.length);
+ }
  const dialog=H('dialog');dialog.id='library-download-confirm';dialog.setAttribute('aria-labelledby','library-download-question');const question=H('h2');question.id='library-download-question';const detail=H('p');detail.id='library-download-detail';const error=H('p','download-error');error.hidden=true;error.setAttribute('role','alert');const actions=H('div','download-confirm-actions');const cancel=H('button','confirm-plaque'),yes=H('button','confirm-plaque');cancel.type=yes.type='button';cancel.append(H('span','','Cancel'));yes.append(H('span','','Yes'));actions.append(cancel,yes);dialog.append(question,detail,error,actions);document.body.append(dialog);
  const dialogRim=S('svg',{'aria-hidden':'true',class:'dialog-rim'});dialog.prepend(dialogRim);
  function paintDialogRim(){
