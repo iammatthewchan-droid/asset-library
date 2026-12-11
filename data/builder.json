@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 203,
+  "revision": 204,
   "prefix": "DS",
   "nodes": [
     {
@@ -1868,28 +1868,6 @@
       "filename": "DeepStack-Table-Preferred-Smoke-Warm-70.png",
       "thumbnail_url": "/asset-library/thumbnails/a979645a0e0a4df1a2b581937a368c0f.png",
       "download_url": "/asset-library/downloads/a979645a0e0a4df1a2b581937a368c0f/DeepStack-Table-Preferred-Smoke-Warm-70.png"
-    },
-    {
-      "id": "48a68eb9a41245a5bb88212ae8f44614",
-      "folder": "470f949fd3254309abafc81c63aafd9f",
-      "name": "Nine-Colours",
-      "dimension": "",
-      "variant": "",
-      "width": 4800,
-      "height": 4600,
-      "alpha": false,
-      "alpha_range": null,
-      "extension": ".png",
-      "mime": "image/png",
-      "source_name": "DeepStack-Nine-Colour-Readings-274U-v03-HiRes.png",
-      "sha256": "e9660de49ba9b4c990b13d5dab5a89d72ae50ad96a05fc93e47df170b7fde2e6",
-      "bytes": 575440,
-      "created": "2026-12-07T01:16:11+00:00",
-      "updated": "2026-12-07T01:45:58+00:00",
-      "page_count": null,
-      "filename": "DS-BI-Color-Nine-Colours-4800x4600.png",
-      "thumbnail_url": "/asset-library/thumbnails/48a68eb9a41245a5bb88212ae8f44614.png",
-      "download_url": "/asset-library/downloads/48a68eb9a41245a5bb88212ae8f44614/DS-BI-Color-Nine-Colours-4800x4600.png"
     },
     {
       "id": "6fbbf9a6c35d4220a87c7278b100afb9",

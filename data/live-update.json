@@ -1,16 +1,8 @@
 {
   "schema": 1,
-  "version": "e46b0fca96dd10ee54e2990c818508f274de478e149acbdb06215ce15b8d6e0e",
-  "sourceVersion": "e3140a81fd426cb6803a84fba8263cac509c4be47974096d589b06c3205cd3a1",
-  "catalogRevision": 203,
-  "publishedAt": "2026-12-11T16:56:05.389653+00:00",
-  "changedFiles": [
-    "next19.html",
-    "asset-library-live19.html",
-    "skins/website-smoke-reaction.js",
-    "skins/website-smoke-image.js",
-    "skins/seasonal/christmas-indoor-floor-fog.css",
-    "skins/seasonal/christmas-snowfall.js",
-    "checks/christmas-snowfall.test.cjs"
-  ]
+  "version": "6fdfee0f8fc70acaa6f73b3a8606bbc214acd6269848c6e077de3fbdfb71842a",
+  "sourceVersion": "161d343e138acfcbc3debbf720d82e74306856d2c0683e06364f5732b8d10cb5",
+  "catalogRevision": 204,
+  "publishedAt": "2026-12-11T18:01:53.579001+00:00",
+  "changedFiles": []
 }
