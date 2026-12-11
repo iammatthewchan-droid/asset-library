@@ -13,7 +13,10 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
     top: 3.5lvh;
     right: 0;
     transform: none;
-    mask-image: linear-gradient(to bottom, transparent, #000 11%);
+    /* Feather the exposed left edge even when the landscape is narrower than 16:9. */
+    mask-image: linear-gradient(to bottom, transparent, #000 11%),
+      linear-gradient(to right, transparent, #000 10%);
+    mask-composite: intersect;
   }
 }
 

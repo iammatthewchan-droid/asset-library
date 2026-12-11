@@ -62,13 +62,12 @@
           vec2 velocity = (texture2D(motion, uv).rg * 255. - 128.) / 127.;
           vec2 point = uv - velocity * displacement;
           float weight = smoothstep(0., 1., 1. - abs(2. * phase - 1.));
-          vec4 color = mix(plume(point, fract(phase + .5), .44), plume(point, phase, .44), weight);
-          if (removeFloor > .5) {
-            // Keep the blue end of the authentic plume in frame as it travels across the snow.
-            // A shorter phase range on the right avoids moving all of that color past the edge.
-            vec4 right = mix(plume(point, fract(phase + .5), .24), plume(point, phase, .24), weight);
-            color = mix(color, right, .92 * smoothstep(.49, .76, uv.x));
-          }
+          // Slow one continuous outdoor flow toward the right edge so the blue wisps stay visible.
+          // Reuse the same displacement in both phases of the loop.
+          float travelRange = mix(.44, .24, removeFloor * smoothstep(.28, .88, uv.x));
+          vec4 first = plume(point, phase, travelRange);
+          vec4 second = plume(point, fract(phase + .5), travelRange);
+          vec4 color = mix(second, first, weight);
           gl_FragColor = vec4(color.rgb / max(color.a, .0001), color.a);
         }`);
       const program = gl.createProgram();
