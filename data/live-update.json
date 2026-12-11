@@ -1,12 +1,17 @@
 {
   "schema": 1,
-  "version": "10e5654b6181839261e5b7647cd53cedffa6a7a49ea82ea159a360cf032efaed",
+  "version": "2e49dc935f2a8d29cedaaad1ddbc96973e44288ce887ebab59954e53703fb5f9",
   "sourceVersion": "e3140a81fd426cb6803a84fba8263cac509c4be47974096d589b06c3205cd3a1",
   "catalogRevision": 203,
-  "publishedAt": "2026-12-11T11:45:18.211831+00:00",
+  "publishedAt": "2026-12-11T15:54:14.704752+00:00",
   "changedFiles": [
+    "next19.html",
     "asset-library-live19.html",
-    "assets/third-tier-sample19/owner27/entry.js",
-    "assets/third-tier-sample19/owner02nov/test.js"
+    "skins/skin-runtime.js",
+    "skins/seasonal/christmas-global.css",
+    "skins/seasonal/christmas-owner-framing.css",
+    "skins/seasonal/christmas-indoor-floor-fog.css",
+    "checks/christmas-vertical-shading.test.cjs",
+    "vercel.json"
   ]
 }

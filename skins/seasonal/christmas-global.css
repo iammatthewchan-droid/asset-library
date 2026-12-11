@@ -6,7 +6,7 @@ html[data-seasonal-theme="christmas"] body .ambient-smoke-layer::after {
   inset: 0;
   content: "";
   pointer-events: none;
-  background: #050409;
+  background: linear-gradient(to bottom, #050409, #110d1c 54%, #050409);
 }
 
 html[data-seasonal-theme="christmas"] body .hearth-room-picture {
@@ -19,9 +19,27 @@ html[data-seasonal-theme="christmas"] body .hearth-room-picture {
   transform: translateY(-50%);
   width: max(100%, calc(100dvh * 1672 / 941));
   aspect-ratio: 1672 / 941;
-  background:
-    linear-gradient(90deg, rgba(5, 3, 10, .12), rgba(5, 3, 10, .16)),
-    url("/asset-library/skins/seasonal/christmas-room-217005ff4c.png") center / 100% 100% no-repeat;
+  isolation: isolate;
+  background: url("/asset-library/skins/seasonal/christmas-room-217005ff4c.png") center / 100% 100% no-repeat;
+}
+
+/* Restore shadow detail from the same photograph where its original edges fall off. */
+html[data-seasonal-theme="christmas"] body .hearth-room-picture::before,
+html[data-seasonal-theme="christmas"] body .hearth-room-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+html[data-seasonal-theme="christmas"] body .hearth-room-picture::before {
+  background: inherit;
+  filter: url(#hearth-shadow-lift);
+  opacity: .84;
+  mask-image: linear-gradient(to right, #000, rgb(0 0 0 / 65%) 7%, transparent 22% 78%, rgb(0 0 0 / 65%) 93%, #000);
+}
+/* The applied photograph shade varies by height only. */
+html[data-seasonal-theme="christmas"] body .hearth-room-picture::after {
+  background: linear-gradient(to bottom, rgb(0 0 0 / 24%), rgb(0 0 0 / 16%) 28% 74%, rgb(0 0 0 / 24%));
 }
 
 .hearth-logo-topper {
@@ -31,6 +49,7 @@ html[data-seasonal-theme="christmas"] body .hearth-room-picture {
   width: 8.15%;
   aspect-ratio: 1;
   transform: translate(-50%, -85%);
+  z-index: 1;
   filter: drop-shadow(0 0 5px rgba(255,196,140,.50)) drop-shadow(0 1px 10px rgba(255,177,109,.29));
 }
 .hearth-logo-topper::before {

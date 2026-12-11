@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node --test checks/christmas-snowfall.test.cjs",
+  "buildCommand": "node --test checks/*.test.cjs",
   "rewrites": [
     {
       "source": "/asset-library/:path*",

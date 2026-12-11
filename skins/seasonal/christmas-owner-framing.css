@@ -2,10 +2,6 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
   --ds-outdoor-smoke: url("/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp");
 }
 
-html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer::after {
-  background: radial-gradient(ellipse at 12% 54%, #230710, transparent 65%), #050409;
-}
-
 @media (orientation: landscape) {
   html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
     /* Keep the mountain and snowfield continuous to both viewport edges. */

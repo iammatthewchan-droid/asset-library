@@ -193,10 +193,24 @@
 const root=document.documentElement;
 root.dataset.seasonalTheme='christmas';
 const style=document.createElement('link');
-style.rel='stylesheet';style.href='/asset-library/skins/seasonal/christmas-global.css?v=fe2de1d80764';
+style.rel='stylesheet';style.href='/asset-library/skins/seasonal/christmas-global.css?v=11dec-vertical-scene-shading';
 document.head.append(style);
 const mount=()=>{
- for(const layer of document.querySelectorAll('.ambient-smoke-layer:not([data-seasonal-mounted])')){
+ const layers = document.querySelectorAll('.ambient-smoke-layer:not([data-seasonal-mounted])');
+ if (layers.length && !document.getElementById('hearth-shadow-lift')) {
+  const filter = document.createElement('template');
+  filter.innerHTML = `<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
+    <filter id="hearth-shadow-lift" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent=".72"/>
+        <feFuncG type="gamma" amplitude="1" exponent=".72"/>
+        <feFuncB type="gamma" amplitude="1" exponent=".72"/>
+      </feComponentTransfer>
+    </filter>
+  </defs></svg>`;
+  document.body.prepend(filter.content);
+ }
+ for(const layer of layers){
   layer.dataset.seasonalMounted='true';
   const holder=document.createElement('div');holder.innerHTML='<div class="hearth-room-picture" aria-hidden="true"><div class="hearth-logo-topper"><span></span></div></div><div class="hearth-signature-smoke" data-smoke-image="/asset-library/skins/seasonal/christmas-smoke-5ee2e6d281.png" aria-hidden="true"></div>';
   layer.append(...holder.children);
