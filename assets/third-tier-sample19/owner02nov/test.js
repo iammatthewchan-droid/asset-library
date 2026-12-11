@@ -511,7 +511,10 @@ function makePlaque(link,id){
  function inspect(asset,live=false){previewAsset=asset;image.src=asset.thumbnail_url;image.hidden=false;filename.replaceChildren();if(asset.extension==='.pdf'&&asset.download_url){const link=H('a','',asset.name.replaceAll('-',' ')+' (PDF)');link.href=asset.download_url;link.setAttribute('download',asset.filename);link.setAttribute('aria-label','Download '+asset.filename);link.style.color='inherit';link.style.textUnderlineOffset='.2em';filename.append(link)}else if(asset.official_url){const link=H('a','','Download '+asset.filename);link.href=asset.official_url;link.target='_blank';link.rel='noopener noreferrer';link.style.color='inherit';link.style.textUnderlineOffset='.2em';filename.append(link)}else filename.textContent=asset.filename;filename.hidden=false;stage.classList.toggle('previewing',live);preview.setAttribute('aria-label','Enlarged preview of '+asset.filename);paintPreviewMedia(asset,live);syncPreviewSelection()}
  function tile(asset){const b=H('button','asset-tile');b.type='button';b.setAttribute('role','checkbox');b.setAttribute('aria-label','Select '+asset.filename);b.setAttribute('aria-describedby','preview-filename');b.setAttribute('aria-checked',String(selected.has(asset.id)));b.dataset.assetId=asset.id;const frame=crop(firstTileFrame,tileRect);b.append(frame);const rim=frame.querySelector('path');addGlare(frame,rim,tileRect.width,{tinted:true});const img=H('img','tile-image');img.src=asset.thumbnail_url;img.alt='';img.draggable=false;img.loading='lazy';b.append(img);
  const extension = asset.filename.match(/\.(ai|png)$/i)?.[0].toLowerCase();
- if(asset.download_url && (extension==='.ai' || (extension==='.png' && usesFileFormats(asset.brand)))){
+ const needsFormatBadge = extension === '.ai'
+   ? !scroll.hasAttribute('data-logo-brand')
+   : extension === '.png' && usesFileFormats(asset.brand);
+ if(asset.download_url && needsFormatBadge){
    const format = H('span', 'tile-file-format', extension);
    format.setAttribute('aria-hidden', 'true');
    b.append(format);
