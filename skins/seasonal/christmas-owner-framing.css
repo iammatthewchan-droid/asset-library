@@ -1,0 +1,94 @@
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer {
+  --ds-outdoor-smoke: url("/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp");
+}
+
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer::after {
+  background: radial-gradient(ellipse at 12% 54%, #230710, transparent 65%), #050409;
+}
+
+@media (orientation: landscape) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+    /* The owner crop spans 862 source pixels vertically. Reveal the full 941 px scene for the additional pullback. */
+    width: calc(96.5lvh * 1672 / 941);
+    top: 3.5lvh;
+    right: 0;
+    transform: none;
+    mask-image: linear-gradient(to bottom, transparent, #000 11%);
+  }
+}
+
+@media (min-aspect-ratio: 16/9) and (orientation: landscape) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+    right: 2vw;
+    mask-image: linear-gradient(to bottom, transparent, #000 11%),
+      linear-gradient(to right, transparent, #000 17% 92%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+@media (max-height: 550px) and (pointer: coarse) and (orientation: landscape) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+    width: calc(88lvh * 1672 / 941);
+    top: 8.5lvh;
+    right: 0;
+    mask-image: linear-gradient(to bottom, transparent, #000 11% 97%, transparent),
+      linear-gradient(to right, transparent, #000 23%);
+    mask-composite: intersect;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) and (orientation: portrait) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+    width: calc(80lvh * 1672 / 941);
+    top: 10lvh;
+    right: -18vw;
+    transform: none;
+    mask-image: linear-gradient(to bottom, transparent, #000 12% 93%, transparent);
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+    width: calc(58lvh * 1672 / 941);
+    top: 16lvh;
+    right: -24vw;
+  }
+}
+
+/* A little of the native artwork remains visible as the animated plumes crossfade. */
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke,
+html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-smoke-layer > .hearth-signature-smoke {
+  left: 0;
+  bottom: 9%;
+  width: 100%;
+  height: 50%;
+  opacity: .72;
+  background-image: linear-gradient(#000b, #000b), var(--ds-outdoor-smoke);
+  background-position: center, left center;
+  background-size: cover;
+  mask-image: linear-gradient(to right, transparent, #000 4% 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 18% 76%, transparent);
+  mask-composite: intersect;
+}
+
+html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-smoke-layer {
+  --ds-outdoor-smoke: url("/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp");
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke,
+  html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-smoke-layer > .hearth-signature-smoke {
+    bottom: 8%;
+    height: 24%;
+    opacity: .62;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke,
+  html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-smoke-layer > .hearth-signature-smoke {
+    background-image: var(--ds-outdoor-smoke);
+  }
+}
+
+.hearth-snow > canvas { display: block; width: 100%; height: 100%; }

@@ -14,6 +14,7 @@
 
   function start(element) {
     if (!window.createDSSmokeReaction) return;
+    const foreground = document.documentElement.dataset.libraryBoot === 'home';
     const reaction = window.createDSSmokeReaction(element);
     const {columns,rows,maxOffset} = reaction;
     function makeRenderer(canvas) {
@@ -40,9 +41,10 @@
         uniform vec4 fit;
         uniform vec2 displacement;
         uniform float phase;
+        uniform float removeFloor;
         varying vec2 uv;
-        vec4 plume(vec2 point, float progress) {
-          float travel = -.14 + .44 * progress;
+        vec4 plume(vec2 point, float progress, float travelRange) {
+          float travel = -.14 + travelRange * progress;
           vec2 source = point - vec2(travel, 0.);
           float ripple = .012 * sin(source.x * 7. + source.y * 3. - progress * 12.56637);
           vec2 position = (source + vec2(0., ripple) - fit.xy) / fit.zw;
@@ -50,6 +52,8 @@
             return vec4(0.);
           }
           vec4 color = texture2D(smoke, position);
+          // Preserve the signature's original color and contour above its photographed floor.
+          color.a *= 1. - removeFloor * smoothstep(.76, .89, position.y);
           float edge = smoothstep(0., .06, source.x) * (1. - smoothstep(.92, 1., source.x));
           color.a *= edge;
           return vec4(color.rgb * color.a, color.a);
@@ -58,7 +62,13 @@
           vec2 velocity = (texture2D(motion, uv).rg * 255. - 128.) / 127.;
           vec2 point = uv - velocity * displacement;
           float weight = smoothstep(0., 1., 1. - abs(2. * phase - 1.));
-          vec4 color = mix(plume(point, fract(phase + .5)), plume(point, phase), weight);
+          vec4 color = mix(plume(point, fract(phase + .5), .44), plume(point, phase, .44), weight);
+          if (removeFloor > .5) {
+            // Keep the blue end of the authentic plume in frame as it travels across the snow.
+            // A shorter phase range on the right avoids moving all of that color past the edge.
+            vec4 right = mix(plume(point, fract(phase + .5), .24), plume(point, phase, .24), weight);
+            color = mix(color, right, .92 * smoothstep(.49, .76, uv.x));
+          }
           gl_FragColor = vec4(color.rgb / max(color.a, .0001), color.a);
         }`);
       const program = gl.createProgram();
@@ -97,6 +107,7 @@
       const fit = gl.getUniformLocation(program, 'fit');
       const displacement = gl.getUniformLocation(program, 'displacement');
       const travelPhase = gl.getUniformLocation(program, 'phase');
+      gl.uniform1f(gl.getUniformLocation(program, 'removeFloor'), foreground ? 1 : 0);
       let displaced = false;
 
       return {
@@ -108,7 +119,7 @@
           const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
           const w = image.naturalWidth * scale / width;
           const h = image.naturalHeight * scale / height;
-          gl.uniform4f(fit, 0, (1 - h) / 2, w, h);
+          gl.uniform4f(fit, 0, (1 - h) / 2 - (foreground ? .06 * h : 0), w, h);
           gl.uniform2f(displacement, maxOffset * height / width, maxOffset);
         },
         upload(image) {
@@ -145,7 +156,7 @@
     element.append(canvas);
     let renderer, broken = false, frame = 0, width = 0, height = 0;
     let enabled = false, lastDraw = -Infinity, driftStart = 0;
-    const travelMs = 46000;
+    const travelMs = foreground ? 29000 : 46000;
 
     function clear() {
       cancelAnimationFrame(frame);
@@ -170,7 +181,7 @@
         const pixels = reaction.sample(time);
         if (!renderer) {
           const animation = element.getAnimations?.({subtree:true})
-            .find(item => item.animationName === 'hearth-smoke-travel');
+            .find(item => ['hearth-smoke-travel','ds-ground-drift'].includes(item.animationName));
           const phase = animation?.effect?.getComputedTiming().progress ?? .30;
           driftStart = time - phase * travelMs;
           renderer = makeRenderer(canvas);
@@ -194,7 +205,14 @@
     function queue() {
       if (enabled && !frame && image.naturalWidth) frame = requestAnimationFrame(draw);
     }
+    new ResizeObserver(queue).observe(element);
     canvas.addEventListener('webglcontextlost', event => {event.preventDefault(); broken = true; update()});
+    canvas.addEventListener('webglcontextrestored', () => {
+      renderer = null;
+      width = height = 0;
+      broken = false;
+      update();
+    });
     image.addEventListener('load',queue,{once:true});
     image.addEventListener('error',()=>{broken=true;update()},{once:true});
     image.src = earlyImage?.href ?? element.dataset.smokeImage;

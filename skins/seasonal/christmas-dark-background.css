@@ -1,0 +1,11 @@
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer::after {
+  background: linear-gradient(rgb(0 0 0 / 20%), rgb(0 0 0 / 20%)),
+    radial-gradient(ellipse at 12% 54%, #230710, transparent 65%), #050409;
+}
+
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 20%);
+}

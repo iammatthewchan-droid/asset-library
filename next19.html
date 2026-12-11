@@ -75,7 +75,7 @@
     if (orientation.matches!==lastLandscape) rotated();
   },{passive:true});
 })();
-</script><script defer src="/skins/website-smoke-reaction.js?v=a7f847937236"></script><script defer src="/skins/website-smoke-image.js?v=90c3bc9dccb1"></script><style id="hearth-atmosphere">
+</script><script defer src="/skins/website-smoke-reaction.js?v=a7f847937236"></script><script defer src="/skins/website-smoke-image.js?v=11dec-signature-across-snow"></script><style id="hearth-atmosphere">
 html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
   background-image: url("/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp");
 }
@@ -183,7 +183,105 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
     100% { opacity: 0; transform: translate3d(var(--drift), calc(100lvh + 10px), 0); }
   }
 }
-</style><script defer src="/asset-library/skins/seasonal/christmas-snow-rims-baaa304a092f.js"></script></head>
+</style><script defer src="/asset-library/skins/seasonal/christmas-scattered-snow.js?v=2"></script><style id="coherent-christmas-scene">
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+  background: linear-gradient(90deg,rgba(5,4,9,.05),rgba(5,4,9,.08)),
+    url("/asset-library/skins/seasonal/christmas-snowy-yard-village-11dec.png") center / 100% 100% no-repeat;
+}
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-logo-topper {
+  /* The art mask's visible baseline is at 85% of its box. */
+  left: 75.1200%;
+  top: 21.0400%;
+  width: 8.15%;
+  z-index: 1;
+}
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
+  opacity: .55;
+}
+@media (orientation: landscape) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+    /* Keep the illuminated tip clear of the viewport's top on wide displays. */
+    top: max(calc(50% + clamp(7px, 2lvh, 16px)), calc(52px + 22.6vw));
+  }
+}
+@media (max-height:550px) and (orientation:landscape) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+    width: max(123vw, calc(100lvh * 1672 / 941));
+    top: max(calc(50% + 14px), calc(48px + 26.5vw));
+  }
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-logo-topper {
+    width: 7%;
+  }
+}
+@media (max-width:700px) and (orientation:portrait) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
+    opacity: .43;
+  }
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer .hearth-room-picture {
+    top: calc(16.4% + clamp(48px, 7lvh, 64px) - 9.35lvh);
+    width: calc(66lvh * 1672 / 941);
+    background-image: linear-gradient(to bottom, rgba(5,4,9,.48), rgba(5,4,9,.24) 11%, transparent 25%),
+      url("/asset-library/skins/seasonal/christmas-snowy-yard-village-11dec.png");
+  }
+}
+</style><link rel="stylesheet" href="/skins/seasonal/christmas-owner-framing.css?v=4"><script src="/skins/seasonal/christmas-snowfall.js?v=3" defer></script><link rel="stylesheet" href="/skins/seasonal/christmas-dark-background.css?v=1"><link rel="stylesheet" href="/skins/seasonal/christmas-ground-smoke.css?v=1"><link rel="stylesheet" href="/skins/seasonal/christmas-smoke-depth.css?v=3"><script defer src="/skins/seasonal/christmas-smoke-depth.js?v=2"></script><style id="outdoor-smoke-lighting">
+html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"] .ambient-smoke-layer::after {
+  background: radial-gradient(ellipse at 14% 52%, #150f23, transparent 62%), #050409;
+}
+
+/* Let the signature plume drift over the photographed snow without repeating its baked-in floor. */
+html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+  .ambient-smoke-layer > .hearth-smoke-depth {
+  display: none;
+}
+
+html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+  .ambient-smoke-layer > .hearth-signature-smoke {
+  bottom: 0;
+  height: 33%;
+  opacity: .86;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent),
+    linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 52%) 16%, #000 33% 70%, rgb(0 0 0 / 54%) 88%, transparent);
+  mask-composite: intersect;
+}
+
+/* The fallback uses the same orientation, art and screen blend as the canvas. */
+html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+  .ambient-smoke-layer > .hearth-signature-smoke::before,
+html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+  .ambient-smoke-layer > .hearth-signature-smoke::after {
+  background-position: left 61%;
+}
+
+@keyframes ds-ground-drift {
+  from { transform: translate3d(-14%, 0, 0); }
+  to { transform: translate3d(30%, 0, 0); }
+}
+
+@media (min-width: 701px) and (max-width: 900px) and (orientation: portrait) {
+  html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+    .ambient-smoke-layer > .hearth-signature-smoke {
+    bottom: 8%;
+    height: 26%;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+    .ambient-smoke-layer > .hearth-signature-smoke {
+    bottom: 19%;
+    height: 22%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+    .ambient-smoke-layer > .hearth-signature-smoke {
+    background: var(--ds-outdoor-smoke) left 61% / cover no-repeat;
+  }
+}
+</style></head>
 <body><a class="skip" href="#main">Skip to drawers</a>
 <header><a class="brand-home" href="?drawer=all" aria-label="DeepStack Asset Library — all drawers"><svg class="brand-logo" viewBox="272 185 1253 384" role="img" aria-label="DeepStack brand signature" xmlns="http://www.w3.org/2000/svg"><image href="assets/DS-Signature-Bubble-Studio-source.png" width="1663" height="833"/></svg><span class="brand-caption"><span class="brand-needle" aria-hidden="true"><svg version="1.1" id="header-silver-needle" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 viewBox="-6.5 0 19.5 186.05475" style="enable-background:new 0 0 6.5 186.05475;" xml:space="preserve">

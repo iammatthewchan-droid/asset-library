@@ -1,10 +1,22 @@
 {
   "schema": 1,
-  "version": "927c8405e3e59f0c7c0fb62f28573aa790e2be17a2bac558aae6e42c2cf89d45",
+  "version": "9b30339dca169d072d55ab45e86481d691fae656ea35f11ffe86c603aa55beb9",
   "sourceVersion": "e3140a81fd426cb6803a84fba8263cac509c4be47974096d589b06c3205cd3a1",
   "catalogRevision": 203,
-  "publishedAt": "2026-12-11T09:34:09.866687+00:00",
+  "publishedAt": "2026-12-11T09:36:54.697417+00:00",
   "changedFiles": [
-    "DS-OL-Card.png"
+    "next19.html",
+    "asset-library-live19.html",
+    "skins/website-smoke-image.js",
+    "skins/seasonal/christmas-dark-background.css",
+    "skins/seasonal/christmas-ground-smoke.css",
+    "skins/seasonal/christmas-indoor-floor-fog.css",
+    "skins/seasonal/christmas-living-room-68f6ae5fb85a.webp",
+    "skins/seasonal/christmas-owner-framing.css",
+    "skins/seasonal/christmas-scattered-snow.js",
+    "skins/seasonal/christmas-smoke-depth.css",
+    "skins/seasonal/christmas-smoke-depth.js",
+    "skins/seasonal/christmas-snowfall.js",
+    "skins/seasonal/christmas-snowy-yard-village-11dec.png"
   ]
 }

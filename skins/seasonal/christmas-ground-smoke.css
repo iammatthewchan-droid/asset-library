@@ -1,0 +1,28 @@
+/* Place the original smoke above the snowy photograph and beneath the controls. */
+html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
+  bottom: -2%;
+  height: 37%;
+  opacity: .86;
+  background-image: linear-gradient(#0008, #0008), var(--ds-outdoor-smoke);
+  background-position: center, left 58%;
+  mask-image: linear-gradient(to right, transparent, #000 4% 91%, transparent),
+    linear-gradient(to bottom, transparent 12%, rgb(0 0 0 / 28%) 34%, #000 60% 86%, transparent);
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
+    /* The portrait photo ends above the last pair of category buttons. */
+    bottom: 19%;
+    height: 29%;
+    opacity: .76;
+    background-size: 100% 100%, 100% auto;
+    mask-image: linear-gradient(to right, transparent, #000 3% 94%, transparent),
+      linear-gradient(to bottom, transparent 17%, rgb(0 0 0 / 25%) 37%, #000 60% 86%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
+    background-image: linear-gradient(#0003, #0003), var(--ds-outdoor-smoke);
+  }
+}
