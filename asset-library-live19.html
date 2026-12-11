@@ -34,7 +34,7 @@ html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-
 
 @media (prefers-reduced-motion: no-preference) {
   html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-smoke-layer > .hearth-signature-smoke {
-    --hearth-smoke-travel: 46s;
+    --hearth-smoke-travel: 24s;
     animation: none;
     background-image: none;
   }
@@ -46,17 +46,27 @@ html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-
     content: "";
     background: url("/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp") left center / cover no-repeat;
     mask-image: linear-gradient(to right, transparent, #000 6% 92%, transparent);
-    animation: hearth-smoke-travel var(--hearth-smoke-travel) linear -13.8s infinite,
-               hearth-smoke-blend var(--hearth-smoke-travel) ease-in-out -13.8s infinite;
+    animation: hearth-smoke-travel var(--hearth-smoke-travel) linear -7.2s infinite,
+               hearth-smoke-blend var(--hearth-smoke-travel) ease-in-out -7.2s infinite;
   }
 
   html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .hearth-signature-smoke::after {
-    animation-delay: -36.8s;
+    animation-delay: -19.2s;
   }
 
   html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .hearth-signature-smoke[data-image-smoke-drawn="true"]::before,
   html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .hearth-signature-smoke[data-image-smoke-drawn="true"]::after {
     visibility: hidden;
+  }
+}
+
+@media (max-width: 599px) {
+  /* Give the format labels and style controls independent rows on the grouped logo pages. */
+  body:has(#layout-stage .asset-scroll[data-logo-brand]) > .ds-style-selector {
+    position: relative !important;
+    inset: auto !important;
+    width: max-content !important;
+    margin: 8px 16px max(16px, env(safe-area-inset-bottom)) !important;
   }
 }
 
@@ -70,7 +80,7 @@ html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-
   0%, 100% { opacity: 0; }
   50% { opacity: 1; }
 }
-</style><link id="christmas-smoke-first-paint" rel="preload" as="image" href="/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp" type="image/webp" fetchpriority="high"><script defer src="/skins/website-smoke-reaction.js?v=11dec-pointer-response"></script><script defer src="/skins/website-smoke-image.js?v=11dec-pointer-response"></script><style id="indoor-tree-clearance">
+</style><link id="christmas-smoke-first-paint" rel="preload" as="image" href="/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp" type="image/webp" fetchpriority="high"><script defer src="/skins/website-smoke-reaction.js?v=11dec-pointer-response"></script><script defer src="/skins/website-smoke-image.js?v=11dec-indoor-drift"></script><style id="indoor-tree-clearance">
 @media (max-width:700px) and (orientation:portrait) {
   html[data-library-boot="drawer"][data-seasonal-theme="christmas"] body .ambient-smoke-layer .hearth-room-picture {
     right: -5.1lvh;

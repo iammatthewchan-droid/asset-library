@@ -162,7 +162,7 @@
     element.append(canvas);
     let renderer, broken = false, frame = 0, width = 0, height = 0;
     let enabled = false, lastDraw = -Infinity, driftStart = 0;
-    const travelMs = foreground ? 29000 : 46000;
+    const travelMs = foreground ? 29000 : 24000;
 
     function clear() {
       cancelAnimationFrame(frame);
