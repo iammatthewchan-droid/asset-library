@@ -172,7 +172,9 @@
       const layer=document.querySelector('.ambient-smoke-layer');if(!layer)return false;
       if(layer.dataset.skinMotionBoot)return true;
       layer.dataset.skinMotionBoot='true';
-      const script=document.createElement('script');script.src=document.body.dataset.view==='overview'?'/skins/motion-home15.js':'/skins/motion-inner15.js';document.body.append(script);return true;
+      const script=document.createElement('script');script.src=document.body.dataset.view==='overview'
+        ?(key==='sky01'?'/skins/motion-home-starlink07.js?v=faster-smoke-10dec':'/skins/motion-home15.js')
+        :'/skins/motion-inner15.js';document.body.append(script);return true;
     };
     const watch=new MutationObserver(()=>{if(startSky())watch.disconnect()});
     document.addEventListener('DOMContentLoaded',()=>{if(!startSky())watch.observe(document.body,{childList:true,subtree:true})});
@@ -185,4 +187,21 @@
       target.searchParams.set('skin',key);a.href=target.href;
     }
   },true);
+})();
+
+;(()=>{
+const root=document.documentElement;
+root.dataset.seasonalTheme='christmas';
+const style=document.createElement('link');
+style.rel='stylesheet';style.href='/asset-library/skins/seasonal/christmas-global.css?v=fe2de1d80764';
+document.head.append(style);
+const mount=()=>{
+ for(const layer of document.querySelectorAll('.ambient-smoke-layer:not([data-seasonal-mounted])')){
+  layer.dataset.seasonalMounted='true';
+  const holder=document.createElement('div');holder.innerHTML='<div class="hearth-room-picture" aria-hidden="true"><div class="hearth-logo-topper"><span></span></div></div><div class="hearth-signature-smoke" data-smoke-image="/asset-library/skins/seasonal/christmas-smoke-5ee2e6d281.png" aria-hidden="true"></div>';
+  layer.append(...holder.children);
+  document.dispatchEvent(new Event("ds-seasonal-smoke-mounted"));
+ }
+};
+document.addEventListener('DOMContentLoaded',()=>{mount();new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('.ambient-smoke-layer')||n.querySelector('.ambient-smoke-layer')))))mount()}).observe(document.body,{childList:true,subtree:true})});
 })();

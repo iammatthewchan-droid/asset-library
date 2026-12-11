@@ -135,19 +135,73 @@ function makePlaque(link,id){
  let activeTileRim=null;function lightTile(rim){if(activeTileRim&&activeTileRim!==rim)setGlare(activeTileRim,false);activeTileRim=rim;if(rim)setGlare(rim,true)}
   let assets=[...catalog.bins.filter(a=>a.download_ready!==false),...brandAssets,...libraryPdfs],currentAssets=[],previewAsset=null,activeGroup=0,activeSub=0,busy=false;
  const selected=new Map();try{for(const id of JSON.parse(sessionStorage.getItem('ds-owner27-selected')||'[]')){const a=assets.find(x=>x.id===id);if(a)selected.set(id,a)}}catch{}
- const family=a=>/^DS-AL-(2D|3D)-/.exec(a.filename)?.[1]||a.variant||'Other';
+ const family=a=>/^DS-AL-(2D|3D)-/.exec(a.filename)?.[1]||(a.variant==='.ai'?'AI':a.variant)||'Other';
  // Native November 2 artwork supplies every visible menu shape and label.
  const groups=[['Logo','Main Logo','Symbols','Wordmarks','Lockups','Mono'],['Font'],['Color'],['.mov']];
  let currentBrand='Deepstack';
  // Enter with main controls only; reveal brands through an explicit parent hover/focus.
  const menuState={root:null,brand:null,format:null};
  let menuTimer=0,hoveredMenu=null,menuKeyboard=false,lastFormatScroll=null;
+ let hoverTimer=0,pendingHover=null,hoverPoint=null,hoverStartX=0,inBrandColumn=false;
  function revealFormatSections(){for(const s of scroll.querySelectorAll('[data-format-before]')){s.style.visibility='';delete s.dataset.formatBefore}lastFormatScroll=null}
  scroll.addEventListener('scroll',()=>{if(lastFormatScroll!==null&&scroll.scrollTop!==lastFormatScroll)revealFormatSections()},{passive:true});
  const menuRecords=[],navButtons=[],brandButtons=[],formatButtons=[];
  const nativeNodes=[...ownerSource.children];
  const hitClipSvg=S('svg',{'aria-hidden':'true',width:0,height:0,style:'position:absolute;pointer-events:none'}),hitClipDefs=S('defs');hitClipSvg.append(hitClipDefs);stage.append(hitClipSvg);
- function pointerOwnsMenu(rec,e){return document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList?.contains('menu-hit'))===rec.hit}
+ function pointerOwnsMenu(rec,e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('.menu-hit')===rec.hit}
+ function cancelMenuHover(rec){
+   if(rec&&pendingHover!==rec)return;
+   clearTimeout(hoverTimer);
+   pendingHover=null;
+ }
+ function isOpenMenuChoice(rec){
+   if(rec.level===0)return menuState.root===rec.label;
+   if(rec.level===1)return menuState.root===(rec.parentRoot||'Logo')&&menuState.brand===rec.label;
+   return menuState.format===rec.label;
+ }
+ function lightMenu(rec){
+   if(hoveredMenu===rec)return;
+   if(hoveredMenu){
+     hoveredMenu.art.style.filter='';
+     setGlare(hoveredMenu.path,false);
+   }
+   hoveredMenu=rec;
+   if(rec){
+     rec.art.style.filter='brightness(1.12)';
+     setGlare(rec.path,true);
+   }
+ }
+ function crossingBrandColumn(rec,e){
+   if(menuState.root!=='Logo')return false;
+   if(rec.level===1)inBrandColumn=true;
+   if(!inBrandColumn||rec.level!==0||rec.label==='Logo')return false;
+   const first=brandRecords[0].hit.getBoundingClientRect();
+   const last=brandRecords.at(-1).hit.getBoundingClientRect();
+   inBrandColumn=e.clientX>=first.left&&e.clientX<=first.right&&e.clientY>=first.top&&e.clientY<=last.bottom;
+   // The parent buttons show through the sloped edges between brand rows.
+   // Keep the branch while traversing that column. A direct click still works.
+   return inBrandColumn;
+ }
+ function trackMenuHover(rec,e){
+   if(e.pointerType==='touch'||(innerWidth<1200&&!projectMenu)||!pointerOwnsMenu(rec,e))return;
+   menuKeyboard=false;
+   clearTimeout(menuTimer);
+   lightMenu(rec);
+   if(crossingBrandColumn(rec,e)){cancelMenuHover();return}
+   if(!menuState.root||isOpenMenuChoice(rec)||rec===titleRecord){activateMenu(rec,true);return}
+   hoverPoint={clientX:e.clientX,clientY:e.clientY};
+   const switchingBrand=rec.level===1&&!!menuState.brand;
+   // Count time along the open column. A rightward move can be heading for formats.
+   if(pendingHover===rec&&switchingBrand&&Math.abs(e.clientX-hoverStartX)<8)return;
+   cancelMenuHover();
+   pendingHover=rec;
+   hoverStartX=e.clientX;
+   hoverTimer=setTimeout(()=>{
+     if(pendingHover!==rec)return;
+     cancelMenuHover();
+     if(pointerOwnsMenu(rec,hoverPoint))activateMenu(rec,true);
+   },switchingBrand?135:200);
+ }
  const nativeBrandNames=['Deepstack','ALLIN 1','BLUVV','DeepVision','DeepGFX'];
  const brandNames=['Deepstack','BLUVV','ALLIN 1','DeepVision','DeepGFX'];
  function nativeMenu(parts,label,level){
@@ -174,13 +228,13 @@ function makePlaque(link,id){
    const norm=new DOMMatrix([1/box.w,0,0,1/box.h,-box.x/box.w,-box.y/box.h]).multiply(local);
    clip.append(S('path',{d:path.getAttribute('d'),transform:`matrix(${norm.a} ${norm.b} ${norm.c} ${norm.d} ${norm.e} ${norm.f})`}));hitClipDefs.append(clip);
    const rec={label,level,art,hit,path,box,clipID};menuRecords.push(rec);
-   hit.addEventListener('pointerenter',e=>{if(pointerOwnsMenu(rec,e))activateMenu(rec,true)});
-   hit.addEventListener('pointermove',e=>{menuKeyboard=false;if(pointerOwnsMenu(rec,e)&&hoveredMenu!==rec)activateMenu(rec,true)});
+   hit.addEventListener('pointerenter',e=>trackMenuHover(rec,e));
+   hit.addEventListener('pointermove',e=>trackMenuHover(rec,e));
    hit.addEventListener('pointerdown',()=>{menuKeyboard=false});
-   hit.addEventListener('pointerleave',()=>{if(hoveredMenu===rec)hoveredMenu=null;setGlare(path,false);deferCloseMenu()});
+   hit.addEventListener('pointerleave',()=>{cancelMenuHover(rec);if(hoveredMenu===rec)lightMenu(null);deferCloseMenu()});
    hit.addEventListener('focus',()=>{if(menuKeyboard||hit.matches(':focus-visible'))activateMenu(rec,false)});
    hit.addEventListener('click',e=>{if(e.detail&&!pointerOwnsMenu(rec,e)){e.preventDefault();e.stopImmediatePropagation()}},true);
-   hit.addEventListener('blur',()=>{setGlare(path,false);deferCloseMenu()});
+   hit.addEventListener('blur',deferCloseMenu);
    hit.addEventListener('keydown',e=>menuKey(rec,e));
    return rec;
  }
@@ -205,30 +259,59 @@ function makePlaque(link,id){
  const titleLabel=S('text',{x:titleBox.x+titleBox.w*.42,y:titleBox.y+titleBox.h*.64,'font-family':'Inter,Arial,sans-serif','font-size':22,'font-weight':400,fill:'#F1F2F4'});titleLabel.textContent='Title';titleArt.append(titleLabel);
  const titleRecord=nativeMenu([titleArt],'Title',1);titleRecord.parentRoot='.mov';
  const formatRecords=[nativeMenu([nativeNodes[35],nativeNodes[36]],'2D',2),nativeMenu([nativeNodes[39],nativeNodes[40]],'3D',2)];
- // Invisible travel areas sit above earlier tiers and below their own buttons.
+ const formatTemplate=formatRecords[1];
+ const aiArt=fresh(clone(formatTemplate.art));
+ const aiSurface=aiArt.querySelector(':scope>path');
+ aiArt.replaceChildren(aiSurface);
+ const aiBox=formatTemplate.box;
+ const aiLabel=S('text',{x:aiBox.x+aiBox.w*.48,y:aiBox.y+aiBox.h*.65,'font-family':'Inter,Arial,sans-serif','font-size':20,fill:'#F1F2F4'});
+ aiLabel.textContent='AI';aiArt.append(aiLabel);
+ const aiPitch=formatTemplate.box.y-formatRecords[0].box.y;
+ const aiWrap=S('g',{transform:`translate(0 ${aiPitch})`});aiWrap.append(aiArt);
+ const aiRecord=nativeMenu([aiWrap],'AI',2);
+ formatRecords.push(aiRecord);
+ function activeFormats(brand){
+   return assets.some(asset=>asset.brand===brand&&family(asset)==='AI')?formatRecords:formatRecords.slice(0,2);
+ }
+ // Invisible travel areas sit underneath all of the usable button faces.
  // They preserve the open branch through the gaps and angled edges.
  const menuCorridors=[1,2].map(level=>{
    const el=H('div','menu-corridor');el.setAttribute('aria-hidden','true');el.dataset.menuCorridor=String(level);el.hidden=true;stage.append(el);
-   el.addEventListener('pointerenter',()=>{clearTimeout(menuTimer);stage.dataset.menuTravel=String(level)});
+   el.addEventListener('pointerenter',()=>{cancelMenuHover();clearTimeout(menuTimer);stage.dataset.menuTravel=String(level)});
    el.addEventListener('pointermove',()=>{menuKeyboard=false;clearTimeout(menuTimer)});
-   el.addEventListener('pointerleave',()=>{delete stage.dataset.menuTravel;deferCloseMenu()});
+   el.addEventListener('pointerleave',()=>{if(stage.dataset.menuTravel===String(level))delete stage.dataset.menuTravel;deferCloseMenu()});
    return el;
  });
- function placeCorridor(el,box,visible,level){
+ function placeCorridor(el,box,visible,level,clip=''){
    el.hidden=!visible;
+   if(!visible)return;
+   const layer=7+level;
    if(projectMenu){
      const boxOnScreen=projectMenu(box);
-     el.style.cssText=`position:absolute;left:${boxOnScreen.left}px;top:${boxOnScreen.top}px;width:${boxOnScreen.width}px;height:${boxOnScreen.height}px;z-index:${9+level}`;
-     return;
+     el.style.cssText=`position:absolute;left:${boxOnScreen.left}px;top:${boxOnScreen.top}px;width:${boxOnScreen.width}px;height:${boxOnScreen.height}px;z-index:${layer}`;
+   }else{
+     const x=logoBox.x+menuScale*(box.x-logoBox.x),y=logoBox.y+menuScale*(box.y-logoBox.y);
+     el.style.cssText=`position:absolute;left:calc(${x} * var(--u) + ${menuRightPixels}px);top:calc(${y} * var(--u));width:calc(${box.w*menuScale} * var(--u));height:calc(${box.h*menuScale} * var(--u));z-index:${layer};background:transparent;`;
    }
-   const x=logoBox.x+menuScale*(box.x-logoBox.x),y=logoBox.y+menuScale*(box.y-logoBox.y);
-   el.style.cssText=`position:absolute;left:calc(${x} * var(--u) + ${menuRightPixels}px);top:calc(${y} * var(--u));width:calc(${box.w*menuScale} * var(--u));height:calc(${box.h*menuScale} * var(--u));z-index:${9+level};background:transparent;`;
+   el.style.clipPath=clip;
  }
  rootRecords.forEach(r=>navButtons.push(r.hit));brandRecords.forEach(r=>brandButtons.push(r.hit));formatRecords.forEach(r=>formatButtons.push(r.hit));
  const logoBox=rootRecords[0].box,brandDock=brandRecords[0].box;
  const brandStride=sourceBrandRecords[1].box.y-brandDock.y;
  const branchGap=brandStride-brandDock.h;
  const brandRest={x:logoBox.x+logoBox.w+logoBox.h/2-brandDock.w,y:logoBox.y+logoBox.h+branchGap};
+ function placeRootCorridor(root,child,count){
+   const y=root.y+root.h-(count===1?6:2);
+   const w=child.x+brandDock.w-root.x;
+   // Title needs a bridge across the gap, without an invisible area below it.
+   if(count===1){placeCorridor(menuCorridors[0],{x:root.x,y,w,h:child.y+brandDock.h*.45-y},true,1);return}
+   const h=child.y+brandStride*(count-1)+brandDock.h-y;
+   const childLeft=(child.x-root.x)/w*100;
+   const bridgeDepth=(child.y-y+brandDock.h*.25)/h*100;
+   // Extend the first gap back to the parent while keeping the other roots reachable.
+   const clip=`polygon(0 0,100% 0,100% 100%,${childLeft}% 100%,${childLeft}% ${bridgeDepth}%,0 ${bridgeDepth}%)`;
+   placeCorridor(menuCorridors[0],{x:root.x,y,w,h},true,1,clip);
+ }
  // Owner clearance correction supersedes the oversized 150% menu.
  // Reserve space for the fully extended branch before choosing one uniform scale.
  const menuMaximumScale=.99,menuRightPixels=14,menuPanelGapPixels=22;
@@ -255,16 +338,14 @@ function makePlaque(link,id){
    stage.dataset.menuScale=String(menuScale);stage.dataset.menuMinimumGap=String(menuPanelGapPixels);
    setMenu();
  }
- function placeMenu(rec,target,visible,dimmed){
+ function placeMenu(rec,target,visible){
    rec.hit.style.setProperty('--menu-ratio',String(rec.box.w/rec.box.h));rec.hit.hidden=!visible;rec.art.style.visibility=visible?'visible':'hidden';
-   rec.art.style.opacity=dimmed?'0.28':'1';
    // Native tier dimensions already encode the owner's size reduction.
    // Do not invent another scale factor or resize outlined lettering.
    rec.art.style.transform=`translate(${target.x-rec.box.x}px,${target.y-rec.box.y}px)`;
-   rec.art.classList.toggle('menu-receded',dimmed);
-   rec.hit.toggleAttribute('data-menu-receded',dimmed);
+   const layer=10+rec.level;
    const x=logoBox.x+menuScale*(target.x-logoBox.x),y=logoBox.y+menuScale*(target.y-logoBox.y);
-   rec.hit.style.cssText=`--menu-ratio:${rec.box.w/rec.box.h};left:calc(${x} * var(--u) + ${menuRightPixels}px);top:calc(${y} * var(--u));width:calc(${rec.box.w*menuScale} * var(--u));height:calc(${rec.box.h*menuScale} * var(--u));z-index:${10+rec.level};clip-path:url(#${rec.clipID})`;
+   rec.hit.style.cssText=`--menu-ratio:${rec.box.w/rec.box.h};left:calc(${x} * var(--u) + ${menuRightPixels}px);top:calc(${y} * var(--u));width:calc(${rec.box.w*menuScale} * var(--u));height:calc(${rec.box.h*menuScale} * var(--u));z-index:${layer};clip-path:url(#${rec.clipID})`;
    if(innerWidth<1200){const parent=rec.level===0?rec:(rec.parentRecord||rootRecords.find(r=>r.label===(rec.parentRoot||'Logo')));rec.hit.style.order=String(Math.max(0,rootRecords.indexOf(parent))*100+(rec.level===0?0:rec.level===1?10+brandRecords.indexOf(rec):80+formatRecords.indexOf(rec)));}
    rec.hit.setAttribute('aria-pressed' ,String(rec.level===0?activeGroup===rootRecords.indexOf(rec):rec.level===1?currentBrand===rec.label:menuState.format===rec.label));
    if(projectMenu){
@@ -276,55 +357,72 @@ function makePlaque(link,id){
      rec.hit.style.setProperty('--menu-y',box.top+'px');
      rec.hit.style.setProperty('--menu-w',box.width+'px');
      rec.hit.style.setProperty('--menu-h',box.height+'px');
-     rec.hit.style.setProperty('--menu-z',10+rec.level);
+     rec.hit.style.setProperty('--menu-z',layer);
      rec.hit.style.setProperty('--menu-clip',`url(#${rec.clipID})`);
-     rec.hit.style.setProperty('--menu-opacity',dimmed?'.34':'1');
    }
-   if(!visible)setGlare(rec.path,false);
+   if(!visible&&hoveredMenu===rec)lightMenu(null);
  }
  function setMenu(){
    const logoOpen=menuState.root==='Logo',movOpen=menuState.root==='.mov',brandOpen=logoOpen&&!!menuState.brand;
    stage.dataset.submenuOpen=String(logoOpen||movOpen);
    stage.dataset.menuPath=[menuState.root,menuState.brand,menuState.format].filter(Boolean).join(' / ');
-   rootRecords.forEach(r=>{placeMenu(r,r.box,true,!!menuState.root&&menuState.root!==r.label);if(r.label==='Logo'||r.label==='.mov')r.hit.setAttribute('aria-expanded',String(r.label==='Logo'?logoOpen:movOpen))});
+   rootRecords.forEach(r=>{placeMenu(r,r.box,true);if(r.label==='Logo'||r.label==='.mov')r.hit.setAttribute('aria-expanded',String(r.label==='Logo'?logoOpen:movOpen))});
    brandRecords.forEach((r,i)=>{
      // A tier has one fixed set of slots. Hover never translates or reorders it.
      const target={x:brandRest.x,y:brandRest.y+i*brandStride};
-     placeMenu(r,target,logoOpen,brandOpen&&r.label!==menuState.brand);
+     placeMenu(r,target,logoOpen);
      r.hit.setAttribute('aria-expanded',String(brandOpen&&r.label===menuState.brand));
    });
-   placeCorridor(menuCorridors[0],{x:brandRest.x,y:logoBox.y+logoBox.h-2,w:brandDock.w,h:brandStride*(brandNames.length-1)+brandDock.h+branchGap+2},logoOpen,1);
    const titleRest={x:brandRest.x,y:rootRecords[3].box.y+rootRecords[3].box.h+branchGap};
-    placeMenu(titleRecord,titleRest,movOpen,false);
+    placeMenu(titleRecord,titleRest,movOpen);
     titleRecord.hit.setAttribute('aria-pressed',String(activeGroup===3&&activeSub==='title'));
-    if(movOpen)placeCorridor(menuCorridors[0],{x:titleRest.x,y:rootRecords[3].box.y+rootRecords[3].box.h-2,w:brandDock.w,h:brandDock.h+branchGap+2},true,1);
+    if(logoOpen)placeRootCorridor(logoBox,brandRest,brandNames.length);
+    else if(movOpen)placeRootCorridor(rootRecords[3].box,titleRest,1);
+    else menuCorridors[0].hidden=true;
     const activeBrandIndex=Math.max(0,brandNames.indexOf(menuState.brand));
+   const availableFormats=activeFormats(menuState.brand);
    formatRecords.forEach((r,index)=>{
      const target={x:r.box.x+brandRest.x-brandDock.x+(projectMenu?14/projectMenu.scale:0),y:r.box.y+brandRest.y+activeBrandIndex*brandStride-brandDock.y};
-     if(index&&projectMenu)target.y=Math.max(target.y,formatRecords[0].box.y+brandRest.y+activeBrandIndex*brandStride-brandDock.y+27/projectMenu.scale);
+     if(index&&projectMenu)target.y=Math.max(target.y,formatRecords[0].box.y+brandRest.y+activeBrandIndex*brandStride-brandDock.y+index*27/projectMenu.scale);
      // Terminal 2D/3D choices remain opaque together; only hover glare transfers.
-     placeMenu(r,target,brandOpen,false);
+     placeMenu(r,target,brandOpen&&availableFormats.includes(r));
    });
-   const formatTop=formatRecords[0].box,formatBottom=formatRecords[1].box;
+   const formatTop=availableFormats[0].box,formatBottom=availableFormats.at(-1).box;
    const formatTravel={x:formatTop.x+brandRest.x-brandDock.x,y:formatTop.y+brandRest.y+activeBrandIndex*brandStride-brandDock.y,w:Math.max(formatTop.w,formatBottom.w),h:formatBottom.y+formatBottom.h-formatTop.y};
-   if(projectMenu){formatTravel.w+=14/projectMenu.scale;formatTravel.h=Math.max(formatTravel.h,51/projectMenu.scale)}
+   if(projectMenu){formatTravel.w+=14/projectMenu.scale;formatTravel.h=Math.max(formatTravel.h,(24+27*(availableFormats.length-1))/projectMenu.scale)}
+   const formatLeft=Math.min(formatTravel.x,brandRest.x+brandDock.w*.68);
+   formatTravel.w+=formatTravel.x-formatLeft;
+   formatTravel.x=formatLeft;
    placeCorridor(menuCorridors[1],formatTravel,brandOpen,2);
  }
  function activateMenu(rec,pointer){if(pointer&&innerWidth<1200&&!projectMenu)return;
    stage.dataset.menuActivation=pointer?'hover':'keyboard-or-click';
+   cancelMenuHover();
    clearTimeout(menuTimer);
-   if(pointer){if(hoveredMenu&&hoveredMenu!==rec)setGlare(hoveredMenu.path,false);hoveredMenu=rec;setGlare(rec.path,true)}
-   if(rec.level===0){menuState.root=rec.label;menuState.brand=null;menuState.format=null}
+   if(pointer&&isOpenMenuChoice(rec))return;
+   if(rec.level===0){inBrandColumn=false;menuState.root=rec.label;menuState.brand=null;menuState.format=null}
    else if(rec.level===1){menuState.root=rec.parentRoot||'Logo';menuState.brand=rec.label;menuState.format=null}
    else menuState.format=rec.label;
    setMenu();
    syncMenuContent(rec);
  }
- function closeMenu(){clearTimeout(menuTimer);menuState.root=menuState.brand=menuState.format=null;setMenu()}
+ function closeMenu(){
+   cancelMenuHover();clearTimeout(menuTimer);
+   lightMenu(null);inBrandColumn=false;delete stage.dataset.menuTravel;
+   menuState.root=menuState.brand=menuState.format=null;setMenu();
+ }
  // Return to resting state outside the menu; preserve submenu travel corridors.
  function deferCloseMenu(){if(innerWidth<1200&&!projectMenu)return;clearTimeout(menuTimer);menuTimer=setTimeout(()=>{if(!hoveredMenu&&!stage.dataset.menuTravel&&!menuKeyboard)closeMenu()},120)}
 
- function resetOutsideMenu(e){if(e.pointerType==='touch'||e.target.closest?.('.menu-hit,.menu-corridor,.gallery-viewer'))return;if(!menuState.root)return;hoveredMenu=null;menuKeyboard=false;delete stage.dataset.menuTravel;menuRecords.forEach(r=>setGlare(r.path,false));if(e.type==='pointerdown')closeMenu();else deferCloseMenu()}
+ const titleBranch=[rootRecords[3].hit,titleRecord.hit,menuCorridors[0]];
+ function leaveTitleBranch(event){
+   if(menuState.root!=='.mov'||menuKeyboard||event.pointerType==='touch'||(innerWidth<1200&&!projectMenu))return;
+   const next=event.relatedTarget?.closest?.('.menu-hit,.menu-corridor');
+   if(!titleBranch.includes(next))closeMenu();
+ }
+ for(const control of titleBranch)control.addEventListener('pointerleave',leaveTitleBranch);
+
+ function resetOutsideMenu(e){if(e.pointerType==='touch'||e.target.closest?.('.menu-hit,.menu-corridor,.gallery-viewer'))return;if(!menuState.root)return;cancelMenuHover();lightMenu(null);menuKeyboard=false;delete stage.dataset.menuTravel;if(e.type==='pointerdown')closeMenu();else deferCloseMenu()}
  document.addEventListener('pointermove',resetOutsideMenu);document.addEventListener('pointerdown',resetOutsideMenu);
  function chooseBrand(label){currentBrand=label;showCollection(label==='.mov'?3:0,0)}
  // Hover/focus changes the content immediately; crossing a protected gap does not.
@@ -340,12 +438,15 @@ function makePlaque(link,id){
    if(activeGroup!==0||activeSub!==0||currentBrand!==targetBrand||(filteredFormat&&rec.level===1))chooseBrand(targetBrand);
    if(rec.level!==2)return;
    const list=currentAssets.filter(a=>family(a)===rec.label);
-   if(gallery){
+   stage.dataset.visibleCount=String(list.length);
+   if(gallery||rec===aiRecord){
      scroll.replaceChildren();
+     gallery?.resetActions();
      scroll.removeAttribute('data-grouped');
      scroll.dataset.formatFilter=rec.label;
      downloadActions.length=0;
      section(rec.label,list);
+     if(rec===aiRecord&&list.length)inspect(list[0]);
      if(!list.length)scroll.querySelector('.asset-section').append(H('p','empty-message',`No ${rec.label} assets yet.`));
      paintCount();
      return;
@@ -376,11 +477,11 @@ function makePlaque(link,id){
  titleRecord.hit.onclick=()=>activateMenu(titleRecord,false);
  function menuKey(rec,e){
    menuKeyboard=true;
-   const siblings=rec.level===0?rootRecords:rec.level===1?(rec===titleRecord?[titleRecord]:brandRecords):formatRecords;
+   const siblings=rec.level===0?rootRecords:rec.level===1?(rec===titleRecord?[titleRecord]:brandRecords):activeFormats(menuState.brand);
    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
      e.preventDefault();siblings[(siblings.indexOf(rec)+(e.key==='ArrowDown'?1:siblings.length-1))%siblings.length].hit.focus();
    }else if(e.key==='ArrowRight'){
-     const children=rec.level===0&&rec.label==='Logo'?brandRecords:rec.level===0&&rec.label==='.mov'?[titleRecord]:rec.level===1&&rec!==titleRecord?formatRecords:[];
+     const children=rec.level===0&&rec.label==='Logo'?brandRecords:rec.level===0&&rec.label==='.mov'?[titleRecord]:rec.level===1&&rec!==titleRecord?activeFormats(rec.label):[];
      if(children.length){e.preventDefault();activateMenu(rec,false);children[0].hit.focus()}
    }else if(e.key==='ArrowLeft'||e.key==='Escape'){
      e.preventDefault();if(rec.level===2)brandRecords.find(r=>r.label===menuState.brand)?.hit.focus();
@@ -405,7 +506,7 @@ function makePlaque(link,id){
   if(gallery)gallery.addTiles(grid,list,tile);
   else{s.append(h);for(const a of list)grid.append(tile(a));s.append(grid)}
   const downloadable=actionList.filter(a=>a.download_url||a.official_url);
-  const selectionList=(gallery?.wideLayout()?actionList:list).filter(a=>a.download_url||a.official_url);
+  const selectionList=downloadable;
   if(!downloadable.length){scroll.append(s);return}
   const actions=H('div','section-actions');
   function action(text,classes){
@@ -418,26 +519,26 @@ function makePlaque(link,id){
    return{button:b,label};
   }
   const all=action('Select All','section-select-all'),uncheck=action('Deselect All','section-uncheck-all'),download=action('Download (0)','');
-  all.button.setAttribute('aria-label','Select all '+(gallery?.wideLayout()?actionName:name));
-  all.button.onclick=()=>{if(busy)return;for(const a of selectionList)selected.set(a.id,a);paintCount();announcement.textContent=selectionList.length+' '+name+' items selected';};
+  all.button.setAttribute('aria-label','Select all '+actionName);
+  all.button.onclick=()=>{if(busy)return;for(const a of selectionList)selected.set(a.id,a);paintCount();announcement.textContent=selectionList.length+' '+actionName+' items selected';};
   download.button.onclick=()=>openDownload(downloadable.filter(a=>selected.has(a.id)),download.button);
-  uncheck.button.setAttribute('aria-label','Deselect all '+(gallery?.wideLayout()?actionName:name));uncheck.button.onclick=()=>{if(busy)return;for(const a of selectionList)selected.delete(a.id);paintCount();};
+  uncheck.button.setAttribute('aria-label','Deselect all '+actionName);uncheck.button.onclick=()=>{if(busy)return;for(const a of selectionList)selected.delete(a.id);paintCount();};
   actions.append(all.button,uncheck.button,download.button);if(!gallery?.mountActions(actions))s.append(actions);
   downloadActions.push({button:download.button,label:download.label,list:downloadable,selectionList,name:actionName,selectAll:all.button,deselectAll:uncheck.button});scroll.append(s);
  }
  function showCollection(group,sub){lightTile(null);activeGroup=group;activeSub=sub;setMenu();currentAssets=assets.filter(a=>{if(group===0&&a.brand)return a.brand===currentBrand;if(group===0&&currentBrand!=='Deepstack')return false;if(group===0&&sub===0)return a.collection.startsWith('0-')&&a.id!=='8a0d0e6e52494babb74fda38511618c4';return a.collection===group+'-'+sub});currentAssets.sort((a,b)=>(a.slot-b.slot)||a.filename.localeCompare(b.filename));scroll.replaceChildren();gallery?.resetActions();
  if(gallery){scroll.removeAttribute('data-grouped');scroll.removeAttribute('data-format-filter')}
  else{count.textContent='Total Items : '+currentAssets.length;count.setAttribute('aria-label',count.textContent);scroll.append(count)}
- downloadActions.length=0;scroll.scrollTop=0;if(!currentAssets.length){const message=H('p','empty-message','No '+(group===0?currentBrand:groups[group][0])+' assets yet.');scroll.append(message);movie.pause();movie.hidden=true;image.hidden=true;filename.hidden=true;previewAsset=null;preview.setAttribute('aria-label','Enlarged asset preview');syncPreviewSelection()}else{const names=[...new Set(currentAssets.map(family))];const ordered=['2D','3D',...names.filter(n=>n!=='2D'&&n!=='3D')];
- const sections=ordered.map(name=>({name,list:currentAssets.filter(asset=>family(asset)===name)})).filter(({list})=>list.length);
+ downloadActions.length=0;scroll.scrollTop=0;if(!currentAssets.length){const message=H('p','empty-message','No '+(group===0?currentBrand:groups[group][0])+' assets yet.');scroll.append(message);movie.pause();movie.hidden=true;image.hidden=true;filename.hidden=true;previewAsset=null;preview.setAttribute('aria-label','Enlarged asset preview');syncPreviewSelection()}else{const displayAssets=currentAssets.filter(asset=>family(asset)!=='AI');const names=[...new Set(displayAssets.map(family))];const ordered=['2D','3D',...names.filter(n=>n!=='2D'&&n!=='3D')];
+ const sections=ordered.map(name=>({name,list:displayAssets.filter(asset=>family(asset)===name)})).filter(({list})=>list.length);
  if(gallery&&names.includes('2D')&&names.includes('3D')){
    scroll.dataset.grouped='';
-   sections.forEach(({name,list},index)=>section(name,list,{actionName:currentBrand,actionList:gallery.wideLayout()?(index===0?currentAssets:[]):currentAssets}));
+   sections.forEach(({name,list},index)=>section(name,list,{actionName:currentBrand,actionList:index===0?displayAssets:[]}));
  }else if(gallery){
    section(group===0?currentBrand:rootRecords[group].label,sections.flatMap(({list})=>list));
  }else{
    sections.forEach(({name,list})=>section(name,list));
- }const first=currentAssets.find(a=>a.filename==='DS-AL-2D-Signature-Ver-White-Square-600.png')||currentAssets[0];inspect(first)}paintCount();announcement.textContent=currentAssets.length+' assets loaded';stage.dataset.visibleCount=String(currentAssets.length)}
+ }const first=currentAssets.find(a=>a.filename==='DS-AL-2D-Signature-Ver-White-Square-600.png')||currentAssets[0];inspect(first)}paintCount();announcement.textContent=currentAssets.length+' assets loaded';stage.dataset.visibleCount=String(currentAssets.filter(asset=>family(asset)!=='AI').length)}
  const dialog=H('dialog');dialog.id='library-download-confirm';dialog.setAttribute('aria-labelledby','library-download-question');const question=H('h2');question.id='library-download-question';const detail=H('p');detail.id='library-download-detail';const error=H('p','download-error');error.hidden=true;error.setAttribute('role','alert');const actions=H('div','download-confirm-actions');const cancel=H('button','confirm-plaque'),yes=H('button','confirm-plaque');cancel.type=yes.type='button';cancel.append(H('span','','Cancel'));yes.append(H('span','','Yes'));actions.append(cancel,yes);dialog.append(question,detail,error,actions);document.body.append(dialog);
  const dialogRim=S('svg',{'aria-hidden':'true',class:'dialog-rim'});dialog.prepend(dialogRim);
  function paintDialogRim(){
@@ -516,6 +617,9 @@ function makePlaque(link,id){
 const mobileHeader=H('header','mobile-library-header');
  const mobileHome=H('a','','DeepStack · Asset Library');mobileHome.href='/asset-library/next19.html?drawer=all';mobileHeader.append(mobileHome,H('div','',document.querySelector('h1')?.textContent.replace(/^Asset Library — /,'')||'Asset Library'));stage.append(mobileHeader);
  const mobileNav=H('nav','mobile-library-nav');mobileNav.setAttribute('aria-label','Folders');stage.append(mobileNav);
+ const mobileMenuLayer=H('style');
+ mobileMenuLayer.textContent='#layout-stage[data-gallery-layout]:not([data-gallery-wide]) .mobile-library-nav{position:relative;z-index:5}';
+ stage.append(mobileMenuLayer);
  for(const rec of menuRecords){
   const {x,y,w,h}=rec.box;
   const art=S('svg',{class:'mobile-menu-art',viewBox:`${x} ${y} ${w} ${h}`,'aria-hidden':'true'});

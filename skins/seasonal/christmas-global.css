@@ -1,0 +1,133 @@
+.ambient-smoke-layer > :is(.hearth-room-picture,.hearth-signature-smoke) { display: none; }
+
+html[data-seasonal-theme="christmas"] body .ambient-smoke-layer::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: #050409;
+}
+
+html[data-seasonal-theme="christmas"] body .hearth-room-picture {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: max(100%, calc(100dvh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  background:
+    linear-gradient(90deg, rgba(5, 3, 10, .12), rgba(5, 3, 10, .16)),
+    url("/asset-library/skins/seasonal/christmas-room-217005ff4c.png") center / 100% 100% no-repeat;
+}
+
+.hearth-logo-topper {
+  position: absolute;
+  left: 73.45%;
+  top: 20.84%;
+  width: 8.15%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -85%);
+  filter: drop-shadow(0 0 5px rgba(255,196,140,.50)) drop-shadow(0 1px 10px rgba(255,177,109,.29));
+}
+.hearth-logo-topper::before {
+  position: absolute;
+  inset: 25% -25% -32%;
+  content: "";
+  background: radial-gradient(ellipse at 50% 58%, rgba(255,177,109,.12), transparent 66%);
+}
+.hearth-logo-topper > span {
+  position: absolute;
+  inset: 0;
+  mask: url("/asset-library/skins/seasonal/christmas-topper-9b7c3710cc.png") center / contain no-repeat;
+  background: linear-gradient(116deg,#d99257 22%,#ffdeb4 35%,#fff2da 47%,#ffd2a0 59%,#e7a46c 74%);
+}
+.hearth-logo-topper > span::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url("/asset-library/skins/seasonal/christmas-topper-9b7c3710cc.png") center / contain no-repeat;
+  filter: grayscale(1);
+  opacity: .32;
+  mix-blend-mode: multiply;
+}
+
+html[data-seasonal-theme="christmas"] body .ambient-smoke-layer > .hearth-signature-smoke {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 11%;
+  width: 68%;
+  height: 48%;
+  pointer-events: none;
+  background: url("/asset-library/skins/seasonal/christmas-smoke-5ee2e6d281.png") left center / cover no-repeat;
+  opacity: .49;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to right, transparent, #000 8% 73%, transparent), linear-gradient(to bottom, transparent, #000 18% 75%, transparent);
+  mask-composite: intersect;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-seasonal-theme="christmas"] body .hearth-signature-smoke {
+    animation: hearth-smoke-drift 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes hearth-smoke-drift {
+  from { transform: translate(-1%, .7%) scale(1); }
+  to { transform: translate(2.5%, -1%) scale(1.035); }
+}
+
+@media (orientation: portrait) {
+  html[data-seasonal-theme="christmas"] body .hearth-room-picture { right: -30vw; }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  html[data-seasonal-theme="christmas"] body .hearth-room-picture {
+    width: calc(59dvh * 1672 / 941);
+    top: 16.4%;
+    right: calc(-26px - 30vw);
+    transform: none;
+    mask-image: linear-gradient(to bottom, transparent, #000 13% 83%, transparent);
+  }
+  html[data-seasonal-theme="christmas"] body .ambient-smoke-layer > .hearth-signature-smoke {
+    width: 80%;
+    bottom: 8%;
+    height: 25%;
+    opacity: .32;
+  }
+}
+
+html[data-seasonal-theme="christmas"] body .ambient-smoke-layer > .hearth-signature-smoke[data-image-smoke-drawn="true"] {
+  background-image:none;
+}
+
+html[data-seasonal-theme="christmas"] .ambient-smoke-layer { isolation:isolate; }
+
+/* Keep the Christmas stage steady through iOS browser-bar motion and bounce. */
+@media (max-width: 700px) {
+  html[data-seasonal-theme="christmas"],html[data-seasonal-theme="christmas"] body {
+    overscroll-behavior-y: none;
+  }
+  html[data-seasonal-theme="christmas"] body[data-owner-mode][data-view=overview] .ambient-smoke,
+  html[data-seasonal-theme="christmas"] #layout-stage > .ambient-smoke-layer {
+    height: 100lvh !important;
+  }
+  html[data-seasonal-theme="christmas"] body .hearth-room-picture {
+    width: max(100%, calc(100lvh * 1672 / 941));
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  html[data-seasonal-theme="christmas"] body .hearth-room-picture {
+    width: calc(59lvh * 1672 / 941);
+  }
+}
+
+@media (pointer: coarse) {
+  html[data-seasonal-theme="christmas"] body[data-view="overview"] {
+    touch-action: pan-y pinch-zoom;
+  }
+}

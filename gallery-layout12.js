@@ -14,20 +14,44 @@
         const scroll = stage.querySelector('.asset-scroll');
         const tile = scroll?.querySelector('.gallery-card');
         if (!tile || actionDock.hidden) return;
+        if (!wide.matches) {
+          actionDock.style.cssText = '';
+          stage.style.removeProperty('--gallery-dock-headroom');
+          alignPreviewControls();
+          return;
+        }
         const bounds = scroll.getBoundingClientRect();
-        stage.style.setProperty('--gallery-thumbnail-action-gap', (tile.getBoundingClientRect().height / 4) + 'px');
-        actionDock.style.left = bounds.left + 'px';
+        const preview = stage.hasAttribute('data-gallery-pdf') && stage.querySelector('.gallery-pdf-panel');
+        const rightEdge = preview ? preview.getBoundingClientRect().right : bounds.right;
+        actionDock.style.left = rightEdge - bounds.width + 'px';
         actionDock.style.width = bounds.width + 'px';
         const rowWidth = Math.min(bounds.width - 1, tile.getBoundingClientRect().width * 3);
         actionDock.style.setProperty('--gallery-dock-row-width', rowWidth + 'px');
         const actions = actionDock.querySelector('.section-actions');
         const gap = parseFloat(getComputedStyle(actions).columnGap);
         const buttonWidth = (rowWidth - 2 * gap) / 3;
-        stage.style.setProperty('--gallery-dock-height', (buttonWidth * 38.073029 / 190.220215) + 'px');
+        const height = buttonWidth * 38.073029 / 190.220215;
+        stage.style.setProperty('--gallery-dock-height', height + 'px');
+        const scene = stage.getBoundingClientRect();
+        const previousHeadroom = parseFloat(stage.style.getPropertyValue('--gallery-dock-headroom')) || 0;
+        const firstRowTop = tile.getBoundingClientRect().top + scroll.scrollTop - previousHeadroom;
+        const count = stage.querySelector('.drawer-item-total18:not([hidden])');
+        const unit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--compact-home-unit')) || 1;
+        const countHeight = count?.getBoundingClientRect().height || 21.6 * unit;
+        const contentTop = firstRowTop - countHeight - 12 * unit;
+        const preferredCenter = scene.top + scene.height * 195 / 900;
+        const title = stage.querySelector('.mobile-library-header > [data-compact-heading]');
+        const titleBottom = title?.getBoundingClientRect().bottom || 0;
+        const lastTop = contentTop - height - 8;
+        const top = Math.max(8, titleBottom + 12, Math.min(preferredCenter - height / 2, lastTop));
+        stage.style.setProperty('--gallery-dock-headroom', Math.max(0, Math.ceil(top - lastTop)) + 'px');
+        actionDock.style.top = top + 'px';
+        alignPreviewControls();
       });
     }
     new ResizeObserver(sizeDock).observe(stage);
     window.addEventListener('resize', sizeDock);
+    document.fonts.ready.then(sizeDock);
     function resetActions() {
       actionDock.replaceChildren();
       actionDock.hidden = true;
@@ -35,8 +59,9 @@
       stage.removeAttribute('data-gallery-pdf');
     }
     function mountActions(actions) {
-      if (!wide.matches) return false;
-      if (actionDock.parentElement !== stage) stage.append(actionDock);
+      const collection = stage.querySelector('.asset-scroll');
+      if (collection?.parentElement === stage) collection.before(actionDock);
+      else if (actionDock.parentElement !== stage) stage.append(actionDock);
       actionDock.replaceChildren(actions);
       actionDock.hidden = false;
       stage.dataset.galleryActions = '';
@@ -55,7 +80,7 @@
     const controls = make('div', 'gallery-viewer-controls');
     const symbols = {
       previous: '<path d="M27 4 5 16l22 12"/>',
-      select: '<rect x="5" y="5" width="22" height="22" rx="4"/><path class="viewer-check-mark" d="m10 16 4 4 8-9"/>',
+      select: '<path d="M4.5 4.5h4l3.5 16h13l3-12H9.4"/><circle cx="13.5" cy="26.25" r="1.35"/><circle cx="23.5" cy="26.25" r="1.35"/><path class="viewer-check-mark" d="m15.5 14.5 2.4 2.3 4.6-4.7"/>',
       close: '<path d="m5 5 22 22M27 5 5 27"/>',
       next: '<path d="m5 4 22 12L5 28"/>',
     };
@@ -75,7 +100,7 @@
     select.setAttribute('aria-pressed', 'false');
     const close = button('Close preview', 'close');
     const next = button('Next asset', 'next');
-    controls.append(previous, select, close, next);
+    controls.append(previous, select, next, close);
     const media = make('div', 'gallery-viewer-media');
     const caption = make('p', 'gallery-viewer-caption');
     caption.setAttribute('aria-live', 'polite');
@@ -83,6 +108,24 @@
     document.body.append(dialog);
     let items = [], index = 0, opener;
     const previewEntries = new WeakMap();
+
+    function alignPreviewControls() {
+      if (!dialog.open) return;
+      const target = actionDock.querySelector('.section-download:last-child');
+      const bounds = target?.getBoundingClientRect();
+      const registered = !!(bounds?.width && bounds.height);
+      controls.toggleAttribute('data-over-download', registered);
+      if (!registered) {
+        media.style.removeProperty('--gallery-media-clearance');
+        return;
+      }
+      controls.style.setProperty('--registered-close-size', Math.min(bounds.width, bounds.height, 52) + 'px');
+      controls.style.setProperty('--registered-center-x', (bounds.left + bounds.width / 2) + 'px');
+      controls.style.setProperty('--registered-center-y', (bounds.top + bounds.height / 2) + 'px');
+      const floor = controls.getBoundingClientRect().bottom - media.getBoundingClientRect().top + 8;
+      media.style.setProperty('--gallery-media-clearance', Math.max(0, floor) + 'px');
+    }
+    new ResizeObserver(alignPreviewControls).observe(actionDock);
 
     function show() {
       const {asset, tile} = items[index];
@@ -211,11 +254,12 @@
         open.onclick = () => {
           if (pdf) { open.onpointerenter(); return; }
           const collection = grid.closest('.asset-scroll');
-          items = [...collection.querySelectorAll('.tile-open-preview')].map(button => previewEntries.get(button));
+          items = [...collection.querySelectorAll('.tile-open-preview')].map(button => previewEntries.get(button)).filter(Boolean);
           index = items.indexOf(entry);
           opener = open;
           show();
           dialog.showModal();
+          alignPreviewControls();
           close.focus({preventScroll:true});
         };
         card.append(tile, open);

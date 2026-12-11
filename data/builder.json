@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 201,
+  "revision": 202,
   "prefix": "DS",
   "nodes": [
     {
@@ -899,29 +899,6 @@
       "download_url": "/asset-library/downloads/3311729194ec473ab3ac37a1b7847604/DS-OL-Blade.png"
     },
     {
-      "id": "ff7fc39b8eab4d3094ba67691a8d8786",
-      "folder": "234f532b39314a5b9b55f751610e54da",
-      "name": "DS-OL-BPM",
-      "dimension": "",
-      "variant": "",
-      "width": 2400,
-      "height": 1419,
-      "alpha": true,
-      "alpha_range": [
-        0,
-        255
-      ],
-      "extension": ".png",
-      "mime": "image/png",
-      "source_name": "DS-OL-BPM.png",
-      "sha256": "1e71111b52115fab600e541cf2034ae3b599a9ab2c0b84ab92186834ca75d41a",
-      "bytes": 160947,
-      "created": "2026-11-04T21:23:43+00:00",
-      "filename": "DS-OL-BPM.png",
-      "thumbnail_url": "/asset-library/thumbnails/ff7fc39b8eab4d3094ba67691a8d8786.png",
-      "download_url": "/asset-library/downloads/ff7fc39b8eab4d3094ba67691a8d8786/DS-OL-BPM.png"
-    },
-    {
       "id": "14c1c5ec99a94091967d5d99fac3bfaf",
       "folder": "234f532b39314a5b9b55f751610e54da",
       "name": "DS-OL-SilverBorders",
@@ -989,29 +966,6 @@
       "filename": "DS--OL-Predictions.ai",
       "thumbnail_url": "/asset-library/thumbnails/100c19cc1375466599d589b46e16263b.png",
       "download_url": "/asset-library/downloads/100c19cc1375466599d589b46e16263b/DS--OL-Predictions.ai"
-    },
-    {
-      "id": "e57ec13a600b42e18b56eb3ae47652cf",
-      "folder": "234f532b39314a5b9b55f751610e54da",
-      "name": "DS-OL-BPM2",
-      "dimension": "",
-      "variant": "",
-      "width": 1087,
-      "height": 301,
-      "alpha": true,
-      "alpha_range": [
-        0,
-        255
-      ],
-      "extension": ".png",
-      "mime": "image/png",
-      "source_name": "DS-OL-BPM2.png",
-      "sha256": "652a3868d37e9dd034b48a400e83b64dfef00281bcdd422b78f16997980bdb3b",
-      "bytes": 86907,
-      "created": "2026-11-04T22:14:57+00:00",
-      "filename": "DS-OL-BPM2.png",
-      "thumbnail_url": "/asset-library/thumbnails/e57ec13a600b42e18b56eb3ae47652cf.png",
-      "download_url": "/asset-library/downloads/e57ec13a600b42e18b56eb3ae47652cf/DS-OL-BPM2.png"
     },
     {
       "id": "2be665db20f54360b80a8e94a8ef0f78",

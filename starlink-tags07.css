@@ -1,0 +1,19 @@
+/* Scale the complete native tag to the screenshot's 0.81 column-pitch ratio. */
+@media (min-width:701px) {
+  html[data-skin="sky01"] body[data-four-row-layout][data-view="overview"] .layout #grid .badge-drawer {
+    scale:1.065!important;
+  }
+  html[data-skin="sky01"] body[data-four-row-layout][data-view="overview"] .layout #grid .badge-last-column:is(.is-pointed,:focus-visible) {
+    transform-origin:right center!important;
+  }
+}
+
+/* Compact landscape keeps the native 1.4× emphasis in its existing hover layer. */
+@media (min-width:600px) and (max-width:1199px) {
+  body[data-four-row-layout][data-owner-mode][data-view="overview"] .layout #grid .badge-drawer:is(.is-pointed,:focus-visible) {
+    transform:scale(1.4)!important;
+  }
+  body[data-four-row-layout][data-owner-mode][data-view="overview"] .layout #grid .badge-last-column:is(.is-pointed,:focus-visible) {
+    transform-origin:right center!important;
+  }
+}

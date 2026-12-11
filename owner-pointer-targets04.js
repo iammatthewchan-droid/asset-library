@@ -29,6 +29,6 @@
  let scrollFrame;document.addEventListener('scroll',e=>{if(e.target===grid.closest('.category-scroll')){cancelAnimationFrame(scrollFrame);scrollFrame=requestAnimationFrame(()=>{if(lastPointer)track(lastPointer);});}},true);
  // Recheck the visible slot at mouse-up as well: the scroll mask may have moved
  // since mouse-down. Gaps and clipped artwork cannot open an underlying drawer.
- grid.addEventListener('click',e=>{if(e.detail<=0||e.ctrlKey||e.metaKey||e.shiftKey)return;track(e);if(!active){e.preventDefault();e.stopImmediatePropagation();return}if(!active.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();active.click();}},true);
+ grid.addEventListener('click',e=>{if(e.pointerType==='touch'||e.detail<=0||e.ctrlKey||e.metaKey||e.shiftKey)return;track(e);if(!active){e.preventDefault();e.stopImmediatePropagation();return}if(!active.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();active.click();}},true);
  window.addEventListener('resize',()=>point(null));window.addEventListener('blur',()=>point(null));window.addEventListener('drawerchange',()=>point(null));
 })();
