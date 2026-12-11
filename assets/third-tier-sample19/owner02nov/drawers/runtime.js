@@ -351,7 +351,37 @@ function makePlaque(link,id){
 
  function paintCount(){for(const {button,label,list,name,selectionList=list,selectAll,deselectAll}of downloadActions){const n=list.filter(a=>selected.has(a.id)).length;const localCount=selectionList.filter(a=>selected.has(a.id)).length;label.textContent=`Download (${n})`;button.setAttribute('aria-label',`Download ${name} (${n})`);button.disabled=busy||!n;if(selectAll)selectAll.disabled=busy||!selectionList.length||localCount===selectionList.length;if(deselectAll)deselectAll.disabled=busy||!localCount;for(const b of [button,selectAll,deselectAll])if(b?.disabled)setGlare(b.querySelector('svg>path'),false);}try{sessionStorage.setItem('ds-owner27-selected',JSON.stringify([...selected.keys()]))}catch{}for(const tile of scroll.querySelectorAll('[role=checkbox]')){const yes=selected.has(tile.dataset.assetId);tile.setAttribute('aria-checked',String(yes));tile.classList.toggle('checked',yes)}stage.dataset.selectedCount=String(selected.size);syncPreviewSelection()}
  function inspect(asset,live=false){previewAsset=asset;image.src=asset.thumbnail_url;image.hidden=false;filename.textContent=asset.filename;filename.hidden=false;stage.classList.toggle('previewing',live);preview.setAttribute('aria-label','Enlarged preview of '+asset.filename);paintPreviewMedia(asset,live);syncPreviewSelection()}
- function tile(asset){if(asset.app_url){const b=H('a','asset-tile');b.href=asset.app_url;b.target='_blank';b.rel='noopener noreferrer';b.setAttribute('role','button');b.setAttribute('aria-label','Open '+asset.filename);const frame=crop(firstTileFrame,tileRect);b.append(frame);const img=H('img','tile-image');img.src=asset.thumbnail_url;img.alt=asset.filename;img.draggable=false;b.append(img);return b}const b=H('button','asset-tile');b.type='button';b.setAttribute('role','checkbox');b.setAttribute('aria-label','Select '+asset.filename);b.setAttribute('aria-describedby','preview-filename');b.setAttribute('aria-checked',String(selected.has(asset.id)));b.dataset.assetId=asset.id;const frame=crop(firstTileFrame,tileRect);b.append(frame);const rim=frame.querySelector('path');addGlare(frame,rim,tileRect.width,{tinted:true});const img=H('img','tile-image');img.src=asset.thumbnail_url;img.alt='';img.draggable=false;img.loading='lazy';b.append(img);const c=S('g');const cp=clone(tilePaths[1]);cp.setAttribute('class','check-box-path');c.append(cp);c.append(S('path',{class:'check-tick',d:`M${checkRect.x+7},${checkRect.y+16} l6,6 l13,-15`,fill:'none',stroke:'#fff','stroke-width':4}));const check=crop(c,checkRect);check.classList.add('check-art');b.append(check);b.onpointerenter=()=>{lightTile(rim);if(!gallery||/\.pdf$/i.test(asset.extension||asset.filename||''))inspect(asset,true)};b.onpointerleave=()=>{if(activeTileRim===rim)lightTile(null);stage.classList.remove('previewing')};b.onfocus=()=>{lightTile(rim);if(!gallery||/\.pdf$/i.test(asset.extension||asset.filename||''))inspect(asset,true)};b.onblur=()=>{if(activeTileRim===rim)lightTile(null);stage.classList.remove('previewing')};b.onclick=()=>{if(!gallery||/\.pdf$/i.test(asset.extension||asset.filename||''))inspect(asset,true);if(selected.has(asset.id))selected.delete(asset.id);else selected.set(asset.id,asset);paintCount()};return b}
+ function tile(asset){
+  if(asset.app_url){
+   const b=H('a','asset-tile');
+   b.href=asset.app_url;
+   b.target='_blank';
+   b.rel='noopener noreferrer';
+   b.setAttribute('role','button');
+   b.setAttribute('aria-label','Open '+asset.filename);
+   const frame=crop(firstTileFrame,tileRect);
+   b.append(frame);
+   if(asset.downloadFormat){
+    const label=S('text',{
+     x:tileRect.x+tileRect.width/2,y:tileRect.y+tileRect.height/2,
+     'text-anchor':'middle','dominant-baseline':'central',fill:'#f1f2f4','font-size':21,
+     'font-family':'Inter, Arial, sans-serif'
+    });
+    label.textContent=asset.filename;
+    frame.append(label);
+    const format=H('span','tile-file-format',asset.downloadFormat);
+    format.setAttribute('aria-hidden','true');
+    b.append(format);
+   }else{
+    const image=H('img','tile-image');
+    image.src=asset.thumbnail_url;
+    image.alt=asset.filename;
+    image.draggable=false;
+    b.append(image);
+   }
+   return b;
+  }
+  const b=H('button','asset-tile');b.type='button';b.setAttribute('role','checkbox');b.setAttribute('aria-label','Select '+asset.filename);b.setAttribute('aria-describedby','preview-filename');b.setAttribute('aria-checked',String(selected.has(asset.id)));b.dataset.assetId=asset.id;const frame=crop(firstTileFrame,tileRect);b.append(frame);const rim=frame.querySelector('path');addGlare(frame,rim,tileRect.width,{tinted:true});const img=H('img','tile-image');img.src=asset.thumbnail_url;img.alt='';img.draggable=false;img.loading='lazy';b.append(img);const c=S('g');const cp=clone(tilePaths[1]);cp.setAttribute('class','check-box-path');c.append(cp);c.append(S('path',{class:'check-tick',d:`M${checkRect.x+7},${checkRect.y+16} l6,6 l13,-15`,fill:'none',stroke:'#fff','stroke-width':4}));const check=crop(c,checkRect);check.classList.add('check-art');b.append(check);b.onpointerenter=()=>{lightTile(rim);if(!gallery||/\.pdf$/i.test(asset.extension||asset.filename||''))inspect(asset,true)};b.onpointerleave=()=>{if(activeTileRim===rim)lightTile(null);stage.classList.remove('previewing')};b.onfocus=()=>{lightTile(rim);if(!gallery||/\.pdf$/i.test(asset.extension||asset.filename||''))inspect(asset,true)};b.onblur=()=>{if(activeTileRim===rim)lightTile(null);stage.classList.remove('previewing')};b.onclick=()=>{if(!gallery||/\.pdf$/i.test(asset.extension||asset.filename||''))inspect(asset,true);if(selected.has(asset.id))selected.delete(asset.id);else selected.set(asset.id,asset);paintCount()};return b}
  function section(name,list){
   const s=H('section','asset-section');s.dataset.family=name;
   const h=H('h2','family-title');h.setAttribute('aria-label',name);
@@ -389,7 +419,7 @@ function makePlaque(link,id){
  currentAssets=builderCatalog.assets.filter(a=>ids.has(a.folder)).flatMap(asset=>{
   const companion=brandAssets.find(a=>a.companion_to===asset.id&&a.official_url);
   if(!companion)return [asset];
-  return [asset,{id:companion.id,filename:companion.filename,thumbnail_url:companion.thumbnail_url,app_url:companion.official_url}];
+  return [asset,{id:companion.id,filename:companion.filename,app_url:companion.official_url,downloadFormat:companion.official_extension}];
  });
  count.textContent=gallery?`${currentAssets.length} ${currentAssets.length===1?'item':'items'}`:'Total Items : '+currentAssets.length;section(gallery?(sub||drawer.menu[group]):name,currentAssets);
  if(gallery&&!currentAssets.length)scroll.querySelector('.asset-section').append(H('p','empty-message','No assets in this folder yet.'));

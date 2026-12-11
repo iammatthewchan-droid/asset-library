@@ -132,7 +132,7 @@
 
   // The destination supplies its own smoke pixels. Only the original flow field
   // and pointer force rules are shared with the website.
-  window.createDSSmokeReaction = (element, indoor = false) => {
+  window.createDSSmokeReaction = (element) => {
     const field = makeFlowField();
     const data = new Uint8Array(columns * rows * 4);
     let width = 0, height = 0;
@@ -161,9 +161,7 @@
       return {
         x: (event.clientX - bounds.left) * width / bounds.width / height,
         // Project movement above the fog onto its leading wisps and keep the plume at floor level.
-        y: indoor
-          ? Math.min(.90, Math.max(.48 + .12 * event.clientY / innerHeight, localY))
-          : Math.max(.36, Math.min(.86, localY)),
+        y: Math.min(.90, Math.max(.48 + .12 * event.clientY / innerHeight, localY)),
       };
     }
 
@@ -189,7 +187,7 @@
       if (Math.hypot(dx, dy) < .007) return;
       previousPoint = { ...point, time: now };
       const samples = Math.min(4, Math.ceil(Math.hypot(dx, dy) / .08));
-      const strength = indoor ? (pressing ? .050 : .038) : (pressing ? .031 : .018);
+      const strength = pressing ? .050 : .038;
       for (let i = 1; i <= samples; i++) {
         const t = i / samples;
         field.wake(before.x + dx * t, before.y + dy * t, dx, dy, strength / Math.sqrt(samples));
@@ -213,7 +211,7 @@
     window.addEventListener('blur', forgetPointer);
 
     return {
-      columns, rows, maxOffset, pointerGain: indoor ? 3.6 : 2,
+      columns, rows, maxOffset, pointerGain: 3.6,
       setEnabled(next) {
         if (next === enabled) return;
         enabled = next;

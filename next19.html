@@ -74,7 +74,7 @@
     if (orientation.matches!==lastLandscape) rotated();
   },{passive:true});
 })();
-</script><script defer src="/skins/website-smoke-reaction.js?v=12dec-floor-response"></script><script defer src="/skins/website-smoke-image.js?v=12dec-floor-response"></script><style id="hearth-atmosphere">
+</script><script defer src="/skins/website-smoke-reaction.js?v=12dec-home-smoke-density"></script><script defer src="/skins/website-smoke-image.js?v=12dec-home-smoke-density"></script><style id="hearth-atmosphere">
 html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
   background-image: url("/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp");
 }
@@ -224,6 +224,12 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
   }
 }
 </style><link rel="stylesheet" href="/skins/seasonal/christmas-owner-framing.css?v=11dec-vertical-backdrop"><script src="/skins/seasonal/christmas-snowfall.js?v=12dec-denser-cover" defer></script><link rel="stylesheet" href="/skins/seasonal/christmas-ground-smoke.css?v=1"><link rel="stylesheet" href="/skins/seasonal/christmas-smoke-depth.css?v=3"><script defer src="/skins/seasonal/christmas-smoke-depth.js?v=2"></script><style id="outdoor-smoke-lighting">
+@property --ds-smoke-wake-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 /* Let the signature plume drift over the photographed snow without repeating its baked-in floor. */
 html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
   .ambient-smoke-layer > .hearth-smoke-depth {
@@ -232,17 +238,27 @@ html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="
 
 html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
   .ambient-smoke-layer > .hearth-signature-smoke {
-  bottom: 0;
-  height: 33%;
-  opacity: .96;
+  bottom: -5%;
+  height: 34%;
+  opacity: 1;
   mix-blend-mode: screen;
-  mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 52%) 16%, #000 33% 70%, rgb(0 0 0 / 54%) 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent 14%, rgb(0 0 0 / 35%) 39%, #000 57% 81%, rgb(0 0 0 / 68%) 94%, transparent),
+    radial-gradient(ellipse clamp(48px, 8vw, 120px) 38% at var(--ds-smoke-wake-x, 50%) var(--ds-smoke-wake-y, 65%),
+      rgb(0 0 0 / var(--ds-smoke-wake-alpha)), #000);
+  mask-composite: intersect;
+  transition: --ds-smoke-wake-alpha .22s ease-out;
+}
+
+html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+  .ambient-smoke-layer > .hearth-signature-smoke[data-smoke-wake="active"] {
+  --ds-smoke-wake-alpha: .5;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
     .ambient-smoke-layer > .hearth-signature-smoke:not([data-image-smoke-drawn="true"]) {
-    background: linear-gradient(#0008, #0008), var(--ds-outdoor-smoke) left 61% / cover no-repeat;
+    background: linear-gradient(#0005, #0005), var(--ds-outdoor-smoke) left 61% / cover no-repeat;
+    filter: brightness(1.55);
   }
 
   html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]

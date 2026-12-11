@@ -15,7 +15,7 @@
   function start(element) {
     if (!window.createDSSmokeReaction) return;
     const foreground = document.documentElement.dataset.libraryBoot === 'home';
-    const reaction = window.createDSSmokeReaction(element, !foreground);
+    const reaction = window.createDSSmokeReaction(element);
     const {columns,rows,maxOffset,pointerGain} = reaction;
     function makeRenderer(canvas) {
       const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: false });
@@ -62,20 +62,23 @@
           vec2 velocity = (texture2D(motion, uv).rg * 255. - 128.) / 127.;
           vec2 point = uv - velocity * displacement;
           float weight = smoothstep(0., 1., 1. - abs(2. * phase - 1.));
-          float travelRange = mix(.44, .32, removeFloor);
+          float travelRange = .44;
           vec4 first = plume(point, phase, travelRange);
           vec4 second = plume(point, fract(phase + .5), travelRange);
           vec4 color = mix(second, first, weight);
           if (removeFloor > .5) {
-            // Hold the broad light on the snow while the smoke texture and pointer response move.
+            // Keep a small amount of steady light on the snow beneath the moving texture.
             vec2 spread = vec2(.065, 0.);
             vec4 groundLight = .50 * plume(uv, .5, travelRange)
               + .25 * plume(uv - spread, .5, travelRange)
               + .25 * plume(uv + spread, .5, travelRange);
-            color = mix(groundLight, color, .51);
+            color = mix(groundLight, color, .86);
+            // Three passes of the same smoke at screen density keep the existing colors.
+            vec4 transmission = 1. - color;
+            color = 1. - transmission * transmission * transmission;
           }
           // A passing pointer thins the same moving plume locally and exposes the floor.
-          color *= 1. - (1. - removeFloor) * .40 * smoothstep(.16, .86, length(velocity));
+          color *= 1. - .40 * smoothstep(.16, .86, length(velocity));
           gl_FragColor = vec4(color.rgb / max(color.a, .0001), color.a);
         }`);
       const program = gl.createProgram();
@@ -164,7 +167,26 @@
     element.append(canvas);
     let renderer, broken = false, frame = 0, width = 0, height = 0;
     let enabled = false, lastDraw = -Infinity, driftStart = 0;
-    const travelMs = foreground ? 29000 : 24000;
+    let fallbackWakeTimer = 0;
+    const travelMs = 24000;
+
+    function clearFallbackWake() {
+      clearTimeout(fallbackWakeTimer);
+      delete element.dataset.smokeWake;
+    }
+
+    function wakeFallback(event) {
+      if (!broken || preference.matches || !event.isPrimary) return;
+      const bounds = element.getBoundingClientRect();
+      if (!bounds.width || !bounds.height || event.clientX < bounds.left || event.clientX > bounds.right) return;
+      const x = 100 * (event.clientX - bounds.left) / bounds.width;
+      const y = Math.min(90, Math.max(62, 100 * (event.clientY - bounds.top) / bounds.height));
+      element.style.setProperty('--ds-smoke-wake-x', x + '%');
+      element.style.setProperty('--ds-smoke-wake-y', y + '%');
+      element.dataset.smokeWake = 'active';
+      clearTimeout(fallbackWakeTimer);
+      fallbackWakeTimer = setTimeout(clearFallbackWake, 220);
+    }
 
     function clear() {
       cancelAnimationFrame(frame);
@@ -175,6 +197,7 @@
 
     function update() {
       enabled = !broken && !preference.matches && !document.hidden;
+      if (enabled || preference.matches || document.hidden) clearFallbackWake();
       reaction.setEnabled(enabled);
       if (!enabled) clear();
       else queue();
@@ -226,6 +249,10 @@
     image.src = earlyImage?.href ?? element.dataset.smokeImage;
     preference.addEventListener('change',update);
     document.addEventListener('visibilitychange',update);
+    if (foreground) {
+      window.addEventListener('pointermove',wakeFallback,{passive:true});
+      window.addEventListener('pointerdown',wakeFallback,{passive:true});
+    }
     update();
   }
 })();
