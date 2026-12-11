@@ -258,20 +258,27 @@ function makePlaque(link,id){
  const titleBox=sourceBrandRecords[0].box;
  const titleLabel=S('text',{x:titleBox.x+titleBox.w*.42,y:titleBox.y+titleBox.h*.64,'font-family':'Inter,Arial,sans-serif','font-size':22,'font-weight':400,fill:'#F1F2F4'});titleLabel.textContent='Title';titleArt.append(titleLabel);
  const titleRecord=nativeMenu([titleArt],'Title',1);titleRecord.parentRoot='.mov';
- const formatRecords=[nativeMenu([nativeNodes[35],nativeNodes[36]],'2D',2),nativeMenu([nativeNodes[39],nativeNodes[40]],'3D',2)];
- const formatTemplate=formatRecords[1];
- const aiArt=fresh(clone(formatTemplate.art));
- const aiSurface=aiArt.querySelector(':scope>path');
- aiArt.replaceChildren(aiSurface);
- const aiBox=formatTemplate.box;
- const aiLabel=S('text',{x:aiBox.x+aiBox.w*.48,y:aiBox.y+aiBox.h*.65,'font-family':'Inter,Arial,sans-serif','font-size':20,fill:'#F1F2F4'});
- aiLabel.textContent='AI';aiArt.append(aiLabel);
- const aiPitch=formatTemplate.box.y-formatRecords[0].box.y;
- const aiWrap=S('g',{transform:`translate(0 ${aiPitch})`});aiWrap.append(aiArt);
- const aiRecord=nativeMenu([aiWrap],'AI',2);
- formatRecords.push(aiRecord);
+ const logoFormats = [
+   nativeMenu([nativeNodes[35],nativeNodes[36]],'2D',2),
+   nativeMenu([nativeNodes[39],nativeNodes[40]],'3D',2)
+ ];
+ function formatMenu(label, template, offset = 0) {
+   const art = fresh(clone(template.art));
+   art.replaceChildren(art.querySelector(':scope>path'));
+   const box = template.box;
+   const text = S('text',{x:box.x+box.w*.5,y:box.y+box.h*.65,'text-anchor':'middle','font-family':'Inter,Arial,sans-serif','font-size':20,fill:'#F1F2F4'});
+   text.textContent = label;
+   art.append(text);
+   const wrapper = S('g',{transform:`translate(0 ${offset})`});
+   wrapper.append(art);
+   return nativeMenu([wrapper],label,2);
+ }
+ const aiRecord = formatMenu('AI',logoFormats[1],logoFormats[1].box.y-logoFormats[0].box.y);
+ const fileFormats = [formatMenu('.png',logoFormats[0]),formatMenu('.ai',logoFormats[1])];
+ const formatRecords = [...logoFormats,aiRecord,...fileFormats];
  function activeFormats(brand){
-   return assets.some(asset=>asset.brand===brand&&family(asset)==='AI')?formatRecords:formatRecords.slice(0,2);
+   if (brand==='DeepVision'||brand==='DeepGFX') return fileFormats;
+   return assets.some(asset=>asset.brand===brand&&family(asset)==='AI')?[...logoFormats,aiRecord]:logoFormats;
  }
  // Invisible travel areas sit underneath all of the usable button faces.
  // They preserve the open branch through the gaps and angled edges.
@@ -381,11 +388,11 @@ function makePlaque(link,id){
     else menuCorridors[0].hidden=true;
     const activeBrandIndex=Math.max(0,brandNames.indexOf(menuState.brand));
    const availableFormats=activeFormats(menuState.brand);
-   formatRecords.forEach((r,index)=>{
+   formatRecords.forEach(r=>{
+     const index=availableFormats.indexOf(r);
      const target={x:r.box.x+brandRest.x-brandDock.x+(projectMenu?14/projectMenu.scale:0),y:r.box.y+brandRest.y+activeBrandIndex*brandStride-brandDock.y};
-     if(index&&projectMenu)target.y=Math.max(target.y,formatRecords[0].box.y+brandRest.y+activeBrandIndex*brandStride-brandDock.y+index*27/projectMenu.scale);
-     // Terminal 2D/3D choices remain opaque together; only hover glare transfers.
-     placeMenu(r,target,brandOpen&&availableFormats.includes(r));
+     if(index>0&&projectMenu)target.y=Math.max(target.y,availableFormats[0].box.y+brandRest.y+activeBrandIndex*brandStride-brandDock.y+index*27/projectMenu.scale);
+     placeMenu(r,target,brandOpen&&index!==-1);
    });
    const formatTop=availableFormats[0].box,formatBottom=availableFormats.at(-1).box;
    const formatTravel={x:formatTop.x+brandRest.x-brandDock.x,y:formatTop.y+brandRest.y+activeBrandIndex*brandStride-brandDock.y,w:Math.max(formatTop.w,formatBottom.w),h:formatBottom.y+formatBottom.h-formatTop.y};
@@ -437,16 +444,19 @@ function makePlaque(link,id){
    const targetBrand=rec.level===1?rec.label:(menuState.brand||currentBrand);
    if(activeGroup!==0||activeSub!==0||currentBrand!==targetBrand||(filteredFormat&&rec.level===1))chooseBrand(targetBrand);
    if(rec.level!==2)return;
-   const list=currentAssets.filter(a=>family(a)===rec.label);
+   const byExtension = fileFormats.includes(rec);
+   const list = currentAssets.filter(asset => byExtension
+     ? asset.filename.toLowerCase().endsWith(rec.label)
+     : family(asset)===rec.label);
    stage.dataset.visibleCount=String(list.length);
-   if(gallery||rec===aiRecord){
+   if(gallery||rec===aiRecord||byExtension){
      scroll.replaceChildren();
      gallery?.resetActions();
      scroll.removeAttribute('data-grouped');
      scroll.dataset.formatFilter=rec.label;
      downloadActions.length=0;
      section(rec.label,list);
-     if(rec===aiRecord&&list.length)inspect(list[0]);
+     if((rec===aiRecord||byExtension)&&list.length)inspect(list[0]);
      if(!list.length)scroll.querySelector('.asset-section').append(H('p','empty-message',`No ${rec.label} assets yet.`));
      paintCount();
      return;

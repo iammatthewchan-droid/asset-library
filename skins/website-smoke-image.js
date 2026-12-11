@@ -62,12 +62,18 @@
           vec2 velocity = (texture2D(motion, uv).rg * 255. - 128.) / 127.;
           vec2 point = uv - velocity * displacement;
           float weight = smoothstep(0., 1., 1. - abs(2. * phase - 1.));
-          // Slow one continuous outdoor flow toward the right edge so the blue wisps stay visible.
-          // Reuse the same displacement in both phases of the loop.
-          float travelRange = mix(.44, .24, removeFloor * smoothstep(.28, .88, uv.x));
+          float travelRange = mix(.44, .32, removeFloor);
           vec4 first = plume(point, phase, travelRange);
           vec4 second = plume(point, fract(phase + .5), travelRange);
           vec4 color = mix(second, first, weight);
+          if (removeFloor > .5) {
+            // Hold the broad light on the snow while the smoke texture and pointer response move.
+            vec2 spread = vec2(.065, 0.);
+            vec4 groundLight = .50 * plume(uv, .5, travelRange)
+              + .25 * plume(uv - spread, .5, travelRange)
+              + .25 * plume(uv + spread, .5, travelRange);
+            color = mix(groundLight, color, .42);
+          }
           gl_FragColor = vec4(color.rgb / max(color.a, .0001), color.a);
         }`);
       const program = gl.createProgram();

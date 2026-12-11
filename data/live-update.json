@@ -1,15 +1,20 @@
 {
   "schema": 1,
-  "version": "7d21acbb776a3d2dc10caca2c2f82dc09923afda18666c3e6c3b3199edac51e4",
+  "version": "58880825ea9dcfc906a4dcec01ac9ba7f3cc8e2a94980c73aa2bd102acadca6e",
   "sourceVersion": "e3140a81fd426cb6803a84fba8263cac509c4be47974096d589b06c3205cd3a1",
   "catalogRevision": 203,
-  "publishedAt": "2026-12-11T10:29:04.940644+00:00",
+  "publishedAt": "2026-12-11T10:52:38.441585+00:00",
   "changedFiles": [
-    "next19.html",
     "asset-library-live19.html",
-    "skins/seasonal/christmas-owner-framing.css",
+    "assets/third-tier-sample19/owner27/entry.js",
     "assets/third-tier-sample19/owner02nov/test.js",
-    "assets/third-tier-sample19/owner02nov/test.css",
-    "assets/third-tier-sample19/owner27/entry.js"
+    "next19.html",
+    "skins/website-smoke-image.js",
+    "assets/third-tier-sample19/owner02nov/brands/signatures/deepvision/DeepVision-Signature-Silver-Gradient.png",
+    "assets/third-tier-sample19/owner02nov/brands/signatures/deepvision/DeepVision-Signature-Blue-Gradient.png",
+    "assets/third-tier-sample19/owner02nov/brands/signatures/deepgfx/DeepGFX-Signature-Silver-Gradient.png",
+    "assets/third-tier-sample19/owner02nov/brands/signatures/deepgfx/DeepGFX-Signature-Purple-Gradient.png",
+    "assets/third-tier-sample19/owner02nov/brands/brand-assets.json",
+    "release-manifest.json"
   ]
 }
