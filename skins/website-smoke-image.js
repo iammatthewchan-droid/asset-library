@@ -15,7 +15,7 @@
   function start(element) {
     if (!window.createDSSmokeReaction) return;
     const foreground = document.documentElement.dataset.libraryBoot === 'home';
-    const reaction = window.createDSSmokeReaction(element);
+    const reaction = window.createDSSmokeReaction(element, foreground);
     const {columns,rows,maxOffset,pointerGain} = reaction;
     function makeRenderer(canvas) {
       const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: false });
@@ -55,6 +55,14 @@
           // Preserve the signature's original color and contour above its photographed floor.
           color.a *= 1. - removeFloor * smoothstep(.76, .89, position.y);
           float edge = smoothstep(0., .06, source.x) * (1. - smoothstep(.92, 1., source.x));
+          if (removeFloor > .5) {
+            // Stagger the feather through the height of the plume so both passes overlap organically.
+            float bend = .025 * sin(position.y * 19. - progress * 6.28318)
+                       + .012 * sin(position.y * 41. + progress * 6.28318);
+            float feather = .18 + bend;
+            edge = smoothstep(0., feather, position.x)
+                 * (1. - smoothstep(1. - feather, 1., position.x));
+          }
           color.a *= edge;
           return vec4(color.rgb * color.a, color.a);
         }
@@ -68,17 +76,19 @@
           vec4 color = mix(second, first, weight);
           if (removeFloor > .5) {
             // Keep a small amount of steady light on the snow beneath the moving texture.
-            vec2 spread = vec2(.065, 0.);
+            vec2 spread = vec2(.10, 0.);
             vec4 groundLight = .50 * plume(uv, .5, travelRange)
               + .25 * plume(uv - spread, .5, travelRange)
               + .25 * plume(uv + spread, .5, travelRange);
-            color = mix(groundLight, color, .86);
-            // Three passes of the same smoke at screen density keep the existing colors.
+            color = mix(groundLight, color, .74);
+            // Keep the density in the wisps and roll off the brightest parts of the plume.
             vec4 transmission = 1. - color;
             color = 1. - transmission * transmission * transmission;
+            float peak = max(color.r, max(color.g, color.b));
+            color.rgb /= 1. + .80 * peak * peak;
           }
           // A passing pointer thins the same moving plume locally and exposes the floor.
-          color *= 1. - .40 * smoothstep(.16, .86, length(velocity));
+          color *= 1. - mix(.40, .12, removeFloor) * smoothstep(.16, .86, length(velocity));
           gl_FragColor = vec4(color.rgb / max(color.a, .0001), color.a);
         }`);
       const program = gl.createProgram();
@@ -178,14 +188,15 @@
     function wakeFallback(event) {
       if (!broken || preference.matches || !event.isPrimary) return;
       const bounds = element.getBoundingClientRect();
-      if (!bounds.width || !bounds.height || event.clientX < bounds.left || event.clientX > bounds.right) return;
+      if (!bounds.width || !bounds.height || event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top - bounds.height * .12) return;
       const x = 100 * (event.clientX - bounds.left) / bounds.width;
       const y = Math.min(90, Math.max(62, 100 * (event.clientY - bounds.top) / bounds.height));
       element.style.setProperty('--ds-smoke-wake-x', x + '%');
       element.style.setProperty('--ds-smoke-wake-y', y + '%');
       element.dataset.smokeWake = 'active';
       clearTimeout(fallbackWakeTimer);
-      fallbackWakeTimer = setTimeout(clearFallbackWake, 220);
+      fallbackWakeTimer = setTimeout(clearFallbackWake, 320);
     }
 
     function clear() {

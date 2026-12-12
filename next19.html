@@ -74,7 +74,7 @@
     if (orientation.matches!==lastLandscape) rotated();
   },{passive:true});
 })();
-</script><script defer src="/skins/website-smoke-reaction.js?v=12dec-home-smoke-density"></script><script defer src="/skins/website-smoke-image.js?v=12dec-home-smoke-density"></script><style id="hearth-atmosphere">
+</script><script defer src="/skins/website-smoke-reaction.js?v=12dec-home-smoke-blend"></script><script defer src="/skins/website-smoke-image.js?v=12dec-home-smoke-blend"></script><style id="hearth-atmosphere">
 html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-layer > .hearth-signature-smoke {
   background-image: url("/asset-library/skins/seasonal/christmas-smoke-web-47b0ae08b7b4.webp");
 }
@@ -246,19 +246,19 @@ html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="
     radial-gradient(ellipse clamp(48px, 8vw, 120px) 38% at var(--ds-smoke-wake-x, 50%) var(--ds-smoke-wake-y, 65%),
       rgb(0 0 0 / var(--ds-smoke-wake-alpha)), #000);
   mask-composite: intersect;
-  transition: --ds-smoke-wake-alpha .22s ease-out;
+  transition: --ds-smoke-wake-alpha .48s ease-out;
 }
 
 html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
   .ambient-smoke-layer > .hearth-signature-smoke[data-smoke-wake="active"] {
-  --ds-smoke-wake-alpha: .5;
+  --ds-smoke-wake-alpha: .76;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
     .ambient-smoke-layer > .hearth-signature-smoke:not([data-image-smoke-drawn="true"]) {
     background: linear-gradient(#0005, #0005), var(--ds-outdoor-smoke) left 61% / cover no-repeat;
-    filter: brightness(1.55);
+    filter: brightness(1.28);
   }
 
   html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]

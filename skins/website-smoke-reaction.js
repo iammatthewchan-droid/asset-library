@@ -7,7 +7,7 @@
   const maxOffset = .062;
   const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
-  function makeFlowField() {
+  function makeFlowField(outdoors) {
     let field = new Float32Array(columns * rows * 2);
     let next = new Float32Array(field.length);
     const vortices = [];
@@ -22,7 +22,7 @@
         const dx = x - vortex.x;
         const dy = y - vortex.y;
         const radiusSquared = dx * dx + dy * dy;
-        const turn = vortex.strength * Math.exp(-radiusSquared * 14) / (vortex.core + radiusSquared);
+        const turn = vortex.circulation * Math.exp(-radiusSquared * 14) / (vortex.core + radiusSquared);
         vx -= dy * turn;
         vy += dx * turn;
       }
@@ -52,7 +52,10 @@
         vortex.x += vortex.dx * dt;
         vortex.y += (vortex.dy - .032) * dt;
         vortex.core += 4 * viscosity * dt;
-        vortex.strength *= Math.exp(-dt * 1.9);
+        vortex.strength *= Math.exp(-dt * (outdoors ? 1.65 : 1.9));
+        vortex.age += dt;
+        const ramp = outdoors ? Math.min(1, vortex.age / .09) : 1;
+        vortex.circulation = vortex.strength * ramp * ramp * (3 - 2 * ramp);
       }
       for (let i = vortices.length - 1; i >= 0; i--) {
         if (Math.abs(vortices[i].strength) < .00065) vortices.splice(i, 1);
@@ -97,21 +100,25 @@
       wake(x, y, dx, dy, strength) {
         const length = Math.hypot(dx, dy);
         if (length < .0001) return;
-        const across = .039;
+        const across = outdoors ? .053 : .039;
         const strengthAtSpeed = strength * Math.min(1, .48 + length * 22);
         for (const side of [-1, 1]) {
           vortices.push({
             x: x - dy / length * across * side,
             y: y + dx / length * across * side,
-            core: .0034,
-            strength: strengthAtSpeed * side
+            core: outdoors ? .006 : .0034,
+            strength: strengthAtSpeed * side,
+            circulation: outdoors ? 0 : strengthAtSpeed * side,
+            age: 0,
           });
         }
         if (vortices.length > 22) vortices.splice(0, vortices.length - 22);
       },
       tap(x, y) {
-        pulses.push({ x, y, age: 0 });
-        if (pulses.length > 4) pulses.shift();
+        if (!outdoors) {
+          pulses.push({ x, y, age: 0 });
+          if (pulses.length > 4) pulses.shift();
+        }
         this.wake(x, y, 1, 0, .017);
       },
       reset(nextAspect = aspect) {
@@ -132,8 +139,8 @@
 
   // The destination supplies its own smoke pixels. Only the original flow field
   // and pointer force rules are shared with the website.
-  window.createDSSmokeReaction = (element) => {
-    const field = makeFlowField();
+  window.createDSSmokeReaction = (element, outdoors = false) => {
+    const field = makeFlowField(outdoors);
     const data = new Uint8Array(columns * rows * 4);
     let width = 0, height = 0;
     let enabled = false;
@@ -152,6 +159,7 @@
       const bounds = element.getBoundingClientRect();
       if (!bounds.width || !bounds.height || event.clientX < bounds.left || event.clientX > bounds.right) return null;
       const localY = (event.clientY - bounds.top) / bounds.height;
+      if (outdoors && localY < -.12) return null;
       if (element.clientWidth !== width || element.clientHeight !== height) {
         width = element.clientWidth;
         height = element.clientHeight;
@@ -161,7 +169,7 @@
       return {
         x: (event.clientX - bounds.left) * width / bounds.width / height,
         // Project movement above the fog onto its leading wisps and keep the plume at floor level.
-        y: Math.min(.90, Math.max(.48 + .12 * event.clientY / innerHeight, localY)),
+        y: Math.min(.90, Math.max(outdoors ? .52 : .48 + .12 * event.clientY / innerHeight, localY)),
       };
     }
 
@@ -178,7 +186,10 @@
       if (previousPoint && now - previousPoint.time < 24) return;
       const point = coordinate(event);
       const before = previousPoint;
-      if (!point) return;
+      if (!point) {
+        if (outdoors) previousPoint = null;
+        return;
+      }
       if (!before || now - before.time > 180) {
         previousPoint = { ...point, time: now };
         return;
@@ -211,7 +222,7 @@
     window.addEventListener('blur', forgetPointer);
 
     return {
-      columns, rows, maxOffset, pointerGain: 3.6,
+      columns, rows, maxOffset, pointerGain: outdoors ? 3.1 : 3.6,
       setEnabled(next) {
         if (next === enabled) return;
         enabled = next;
