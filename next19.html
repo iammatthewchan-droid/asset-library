@@ -224,10 +224,10 @@ html[data-seasonal-theme="christmas"] body[data-view="overview"] .ambient-smoke-
   }
 }
 </style><link rel="stylesheet" href="/skins/seasonal/christmas-owner-framing.css?v=11dec-vertical-backdrop"><script src="/skins/seasonal/christmas-snowfall.js?v=12dec-denser-cover" defer></script><link rel="stylesheet" href="/skins/seasonal/christmas-ground-smoke.css?v=1"><link rel="stylesheet" href="/skins/seasonal/christmas-smoke-depth.css?v=3"><script defer src="/skins/seasonal/christmas-smoke-depth.js?v=2"></script><style id="outdoor-smoke-lighting">
-@property --ds-smoke-wake-alpha {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
+/* Apply the same shadow lift across the photograph, with no side grading. */
+html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
+  .ambient-smoke-layer .hearth-room-picture::before {
+  mask-image: none;
 }
 
 /* Let the signature plume drift over the photographed snow without repeating its baked-in floor. */
@@ -242,16 +242,8 @@ html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="
   height: 34%;
   opacity: 1;
   mix-blend-mode: screen;
-  mask-image: linear-gradient(to bottom, transparent 14%, rgb(0 0 0 / 35%) 39%, #000 57% 81%, rgb(0 0 0 / 68%) 94%, transparent),
-    radial-gradient(ellipse clamp(48px, 8vw, 120px) 38% at var(--ds-smoke-wake-x, 50%) var(--ds-smoke-wake-y, 65%),
-      rgb(0 0 0 / var(--ds-smoke-wake-alpha)), #000);
-  mask-composite: intersect;
-  transition: --ds-smoke-wake-alpha .48s ease-out;
-}
-
-html[data-seasonal-theme="christmas"][data-library-boot="home"] body[data-view="overview"]
-  .ambient-smoke-layer > .hearth-signature-smoke[data-smoke-wake="active"] {
-  --ds-smoke-wake-alpha: .76;
+  mask-image: linear-gradient(to bottom, transparent 14%, rgb(0 0 0 / 35%) 39%, #000 57% 81%, rgb(0 0 0 / 68%) 94%, transparent);
+  mask-composite: add;
 }
 
 @media (prefers-reduced-motion: no-preference) {
