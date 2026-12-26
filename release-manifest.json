@@ -1,9 +1,9 @@
 {
-  "release": "content-206",
-  "created": "2026-12-26T00:37:26.694390+00:00",
-  "catalog_revision": 206,
-  "entry_count": 184,
-  "included_downloads": 183,
+  "release": "content-207",
+  "created": "2026-12-26T00:45:33.843888+00:00",
+  "catalog_revision": 207,
+  "entry_count": 182,
+  "included_downloads": 181,
   "external_font_references": 3,
   "assets": [
     {
@@ -361,25 +361,6 @@
       "access": "public",
       "editable_original": false,
       "approval": "Owner requested library inclusion; no new design approval inferred"
-    },
-    {
-      "id": "3311729194ec473ab3ac37a1b7847604",
-      "title": "DS-OL-Blade.png",
-      "type": ".png",
-      "category": "Overlays/Assets",
-      "owner": "Matthew / DeepStack library",
-      "version": "175",
-      "updated": null,
-      "preview": "/asset-library/thumbnails/3311729194ec473ab3ac37a1b7847604.png",
-      "download": "/asset-library/downloads/3311729194ec473ab3ac37a1b7847604/DS-OL-Blade.png",
-      "local_file": "downloads/3311729194ec473ab3ac37a1b7847604/DS-OL-Blade.png",
-      "bytes": 268913,
-      "sha256": "03235114104fb443047edf1c151896ae531fbe58f5560b99b5feef1a55ae785d",
-      "access": "public",
-      "rights": "Owner-authorized library distribution; underlying brand and third-party rights retained. Font licenses apply separately.",
-      "approval": "Owner requested library inclusion; no separate design approval inferred",
-      "editable_original": false,
-      "source_note": "Included original library download, byte-preserved."
     },
     {
       "id": "14c1c5ec99a94091967d5d99fac3bfaf",
@@ -3212,23 +3193,6 @@
       "access": "public",
       "approval": "Owner requested library inclusion",
       "editable_original": true
-    },
-    {
-      "id": "8efa3144b4a949cc850c4dc5e944ab31",
-      "title": "DS-OL-Blade-R02K.png",
-      "type": ".png",
-      "category": "Owner library",
-      "owner": "Matthew / DeepStack library",
-      "version": "206",
-      "updated": "2026-12-26T00:37:23+00:00",
-      "preview": "/asset-library/thumbnails/8efa3144b4a949cc850c4dc5e944ab31.png",
-      "download": "/asset-library/downloads/8efa3144b4a949cc850c4dc5e944ab31/DS-OL-Blade-R02K.png",
-      "local_file": "downloads/8efa3144b4a949cc850c4dc5e944ab31/DS-OL-Blade-R02K.png",
-      "bytes": 485228,
-      "sha256": "843dd8e500281210d2c24e2bdfc1fd17e1769ee536b424aa9ac9d817b472dec7",
-      "access": "public",
-      "editable_original": false,
-      "approval": "Owner requested library inclusion; no new design approval inferred"
     },
     {
       "id": "3a2b0195f66c472995bf6a92b3fc7edb",

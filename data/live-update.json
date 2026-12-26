@@ -1,11 +1,8 @@
 {
   "schema": 1,
-  "version": "e26c646ae6f086ca57870324f83ac93234ed7872080f5899f1bc308b7e930c10",
-  "sourceVersion": "ed4a1e93d3df95321b2b9dbe01b3e94110d2eb2e7f9b61ef748a2ed090d168dd",
-  "catalogRevision": 206,
-  "publishedAt": "2026-12-26T00:37:26.691462+00:00",
-  "changedFiles": [
-    "DS-OL-Blade-R02K.png",
-    "DS-OL-Blade-R02K-3x.png"
-  ]
+  "version": "fceae089d3c686635a0805018b946e9a889655f030bde732c1d424ab33f40e4a",
+  "sourceVersion": "d18567dbb2868acb64f6b230f55861d41a161642e9492671f5fb0edd4133972f",
+  "catalogRevision": 207,
+  "publishedAt": "2026-12-26T00:45:33.841714+00:00",
+  "changedFiles": []
 }
