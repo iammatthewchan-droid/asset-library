@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 204,
+  "revision": 206,
   "prefix": "DS",
   "nodes": [
     {
@@ -3915,6 +3915,52 @@
       "filename": "DS-BI-Chrome-Type-Earlier-Finishes-r36-Headline-748x138.png",
       "thumbnail_url": "/asset-library/thumbnails/8db16e38b29040e69d9279dbaffcd858.png",
       "download_url": "/asset-library/downloads/8db16e38b29040e69d9279dbaffcd858/DS-BI-Chrome-Type-Earlier-Finishes-r36-Headline-748x138.png"
+    },
+    {
+      "id": "8efa3144b4a949cc850c4dc5e944ab31",
+      "folder": "234f532b39314a5b9b55f751610e54da",
+      "name": "DS-OL-Blade-R02K",
+      "dimension": "",
+      "variant": "",
+      "width": 575,
+      "height": 2397,
+      "alpha": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "extension": ".png",
+      "mime": "image/png",
+      "source_name": "DS-OL-Blade-R02K.png",
+      "sha256": "843dd8e500281210d2c24e2bdfc1fd17e1769ee536b424aa9ac9d817b472dec7",
+      "bytes": 485228,
+      "created": "2026-12-26T00:37:23+00:00",
+      "filename": "DS-OL-Blade-R02K.png",
+      "thumbnail_url": "/asset-library/thumbnails/8efa3144b4a949cc850c4dc5e944ab31.png",
+      "download_url": "/asset-library/downloads/8efa3144b4a949cc850c4dc5e944ab31/DS-OL-Blade-R02K.png"
+    },
+    {
+      "id": "3a2b0195f66c472995bf6a92b3fc7edb",
+      "folder": "234f532b39314a5b9b55f751610e54da",
+      "name": "DS-OL-Blade-R02K-3x",
+      "dimension": "",
+      "variant": "",
+      "width": 1725,
+      "height": 7191,
+      "alpha": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "extension": ".png",
+      "mime": "image/png",
+      "source_name": "DS-OL-Blade-R02K-3x.png",
+      "sha256": "8a8f4d605d2c0877975fdc08bb47cdc640468875dde224404ff6d6978b57408e",
+      "bytes": 2655891,
+      "created": "2026-12-26T00:37:23+00:00",
+      "filename": "DS-OL-Blade-R02K-3x.png",
+      "thumbnail_url": "/asset-library/thumbnails/3a2b0195f66c472995bf6a92b3fc7edb.png",
+      "download_url": "/asset-library/downloads/3a2b0195f66c472995bf6a92b3fc7edb/DS-OL-Blade-R02K-3x.png"
     }
   ]
 }

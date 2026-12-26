@@ -1,9 +1,9 @@
 {
-  "release": "content-204",
-  "created": "2026-12-11T18:01:53.582860+00:00",
-  "catalog_revision": 204,
-  "entry_count": 182,
-  "included_downloads": 181,
+  "release": "content-206",
+  "created": "2026-12-26T00:37:26.694390+00:00",
+  "catalog_revision": 206,
+  "entry_count": 184,
+  "included_downloads": 183,
   "external_font_references": 3,
   "assets": [
     {
@@ -3212,6 +3212,40 @@
       "access": "public",
       "approval": "Owner requested library inclusion",
       "editable_original": true
+    },
+    {
+      "id": "8efa3144b4a949cc850c4dc5e944ab31",
+      "title": "DS-OL-Blade-R02K.png",
+      "type": ".png",
+      "category": "Owner library",
+      "owner": "Matthew / DeepStack library",
+      "version": "206",
+      "updated": "2026-12-26T00:37:23+00:00",
+      "preview": "/asset-library/thumbnails/8efa3144b4a949cc850c4dc5e944ab31.png",
+      "download": "/asset-library/downloads/8efa3144b4a949cc850c4dc5e944ab31/DS-OL-Blade-R02K.png",
+      "local_file": "downloads/8efa3144b4a949cc850c4dc5e944ab31/DS-OL-Blade-R02K.png",
+      "bytes": 485228,
+      "sha256": "843dd8e500281210d2c24e2bdfc1fd17e1769ee536b424aa9ac9d817b472dec7",
+      "access": "public",
+      "editable_original": false,
+      "approval": "Owner requested library inclusion; no new design approval inferred"
+    },
+    {
+      "id": "3a2b0195f66c472995bf6a92b3fc7edb",
+      "title": "DS-OL-Blade-R02K-3x.png",
+      "type": ".png",
+      "category": "Owner library",
+      "owner": "Matthew / DeepStack library",
+      "version": "206",
+      "updated": "2026-12-26T00:37:23+00:00",
+      "preview": "/asset-library/thumbnails/3a2b0195f66c472995bf6a92b3fc7edb.png",
+      "download": "/asset-library/downloads/3a2b0195f66c472995bf6a92b3fc7edb/DS-OL-Blade-R02K-3x.png",
+      "local_file": "downloads/3a2b0195f66c472995bf6a92b3fc7edb/DS-OL-Blade-R02K-3x.png",
+      "bytes": 2655891,
+      "sha256": "8a8f4d605d2c0877975fdc08bb47cdc640468875dde224404ff6d6978b57408e",
+      "access": "public",
+      "editable_original": false,
+      "approval": "Owner requested library inclusion; no new design approval inferred"
     }
   ],
   "exclusions": [
