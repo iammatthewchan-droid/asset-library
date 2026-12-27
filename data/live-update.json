@@ -1,12 +1,10 @@
 {
   "schema": 1,
-  "version": "250a5a79154fab9e0ca9133a15f70f7402d3f832f29a06b441fbcbfd7610ffbb",
-  "sourceVersion": "1acb3e7c33577bd1dafda42170454dbade3ee74485de1abd2e2a9256ba87af0c",
-  "catalogRevision": 210,
-  "publishedAt": "2026-12-27T20:34:20.057387+00:00",
+  "version": "d616a3ab92d190665d38b28359da8b75a42ad0c7e75d25e4d9006e52b46adf16",
+  "sourceVersion": "b5e689d446d1cd3ae4b65e6c596acfd59bad7c0f7bde86bdee15566d504f7810",
+  "catalogRevision": 211,
+  "publishedAt": "2026-12-27T20:59:28.551425+00:00",
   "changedFiles": [
-    "DeepStack-Portrait-Answer-Trapezoids-R3-Fit.ai",
-    "DeepStack-Answer-Burgundy-R3-Blank.png",
-    "DeepStack-Answer-Blue-R3-Blank.png"
+    "DeepStack-Portrait-Answer-Trapezoids-R3-Fit.ai"
   ]
 }
