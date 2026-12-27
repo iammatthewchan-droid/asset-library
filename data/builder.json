@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 207,
+  "revision": 210,
   "prefix": "DS",
   "nodes": [
     {
@@ -3915,6 +3915,74 @@
       "filename": "DS-OL-Blade-R02K-3x.png",
       "thumbnail_url": "/asset-library/thumbnails/3a2b0195f66c472995bf6a92b3fc7edb.png",
       "download_url": "/asset-library/downloads/3a2b0195f66c472995bf6a92b3fc7edb/DS-OL-Blade-R02K-3x.png"
+    },
+    {
+      "id": "017ae5c27ac84a88a898b4ebbc4bed0c",
+      "folder": "3a59607e546e4538b4f02108dce12afa",
+      "name": "DeepStack-Portrait-Answer-Trapezoid",
+      "dimension": "",
+      "variant": "",
+      "width": 0,
+      "height": 0,
+      "alpha": false,
+      "alpha_range": null,
+      "extension": ".ai",
+      "mime": "application/postscript",
+      "source_name": "DeepStack-Portrait-Answer-Trapezoids-R3-Fit.ai",
+      "sha256": "ac6d782571be436cf41d4f6621b8823c2a6ba1440f03aa25ffb707372e5ed9e0",
+      "bytes": 307351,
+      "created": "2026-12-27T20:34:10+00:00",
+      "updated": "2026-12-27T20:34:10+00:00",
+      "page_count": null,
+      "filename": "DeepStack-Portrait-Answer-Trapezoids-R3-Fit.ai",
+      "thumbnail_url": "/asset-library/thumbnails/017ae5c27ac84a88a898b4ebbc4bed0c.png",
+      "download_url": "/asset-library/downloads/017ae5c27ac84a88a898b4ebbc4bed0c/DeepStack-Portrait-Answer-Trapezoids-R3-Fit.ai"
+    },
+    {
+      "id": "f70a18bce47548c783edfff6d832d885",
+      "folder": "234f532b39314a5b9b55f751610e54da",
+      "name": "DeepStack-Answer-Burgundy-R3-Blank",
+      "dimension": "",
+      "variant": "",
+      "width": 1068,
+      "height": 190,
+      "alpha": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "extension": ".png",
+      "mime": "image/png",
+      "source_name": "DeepStack-Answer-Burgundy-R3-Blank.png",
+      "sha256": "d6572d9fdd15f3b61e2d3e6ea9687811ee750672fb8f493043ff0cf7a2404bb4",
+      "bytes": 9765,
+      "created": "2026-12-27T20:34:10+00:00",
+      "filename": "DeepStack-Answer-Burgundy-R3-Blank.png",
+      "thumbnail_url": "/asset-library/thumbnails/f70a18bce47548c783edfff6d832d885.png",
+      "download_url": "/asset-library/downloads/f70a18bce47548c783edfff6d832d885/DeepStack-Answer-Burgundy-R3-Blank.png"
+    },
+    {
+      "id": "63328abcb5c54a38918cfca386e4d76a",
+      "folder": "234f532b39314a5b9b55f751610e54da",
+      "name": "DeepStack-Answer-Blue-R3-Blank",
+      "dimension": "",
+      "variant": "",
+      "width": 1068,
+      "height": 190,
+      "alpha": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "extension": ".png",
+      "mime": "image/png",
+      "source_name": "DeepStack-Answer-Blue-R3-Blank.png",
+      "sha256": "ce6d744dc6ec9d9eef5f13936083ba90bd29d303007c0a29ac1367b2e18f0d12",
+      "bytes": 9757,
+      "created": "2026-12-27T20:34:11+00:00",
+      "filename": "DeepStack-Answer-Blue-R3-Blank.png",
+      "thumbnail_url": "/asset-library/thumbnails/63328abcb5c54a38918cfca386e4d76a.png",
+      "download_url": "/asset-library/downloads/63328abcb5c54a38918cfca386e4d76a/DeepStack-Answer-Blue-R3-Blank.png"
     }
   ]
 }
